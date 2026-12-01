@@ -5,6 +5,7 @@ import { HomePanel } from './components/HomePanel';
 import { RankingPanel } from './components/RankingPanel';
 import { PartidosPanel } from './components/PartidosPanel';
 import { StatsPanel } from './components/StatsPanel';
+import { PlayoffsPanel } from './components/PlayoffsPanel';
 import { InstallPrompt } from './components/InstallPrompt';
 import { PlayerModal } from './components/PlayerModal'; 
 // ── ⚙️ IMPORTAMOS EL NUEVO PANEL DE ADMINISTRADOR ──
@@ -207,6 +208,10 @@ export default function App() {
         
         {activeTab === 'stats' && (
           <StatsPanel data={data} />
+        )}
+
+        {activeTab === 'playoffs' && (
+          <PlayoffsPanel data={data} />
         )}
 
         {activeTab === 'avisos' && (

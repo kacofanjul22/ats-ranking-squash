@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { Trophy, Calendar, RefreshCw, CheckCircle, AlertTriangle, ArrowUp, ArrowDown, Save, UserPlus, Trash2, Edit2, X, Upload, Users, PlusCircle, Sparkles, ClipboardCopy, Lock, Eye, EyeOff } from 'lucide-react';
 import { norm } from '../lib/data';
+import { PlayoffsAdmin } from './PlayoffsAdmin';
 
 interface AdminPanelProps {
   data: any;
@@ -589,6 +590,9 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
           <button onClick={() => setStatus(null)} className="ml-2 text-text-muted hover:text-text"><X size={14}/></button>
         </div>
       )}
+
+      {/* 🏆 PLAYOFFS · TORNEO FINAL 2026 */}
+      <PlayoffsAdmin data={data} />
 
       {/* CONFIGURADOR MASIVO Y SORTEO */}
       <div className="glass-card rounded-2xl p-5 border border-surface-3/10 space-y-4 bg-surface-1/50">

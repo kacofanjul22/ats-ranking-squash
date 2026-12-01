@@ -17,6 +17,7 @@ const tabs: { key: TabName; label: string }[] = [
   { key: 'ranking',   label: 'Ranking'    },
   { key: 'partidos',  label: 'Partidos'   },
   { key: 'stats',     label: 'Stats'      },
+  { key: 'playoffs',  label: 'Playoffs'   },
   { key: 'avisos',    label: 'Avisos'     },
   { key: 'reglamento',label: 'Reglamento' },
 ];
