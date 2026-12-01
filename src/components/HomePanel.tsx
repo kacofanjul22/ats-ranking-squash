@@ -60,7 +60,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
           </div>
           <div>
             <div className="font-bold text-sm text-text transition-colors group-hover:text-text">Ver Ranking</div>
-            <div className="text-[0.65rem] text-text-muted mt-0.5">Tabla de posiciones oficial</div>
+            <div className="text-[0.72rem] text-text-muted mt-0.5">Tabla de posiciones oficial</div>
           </div>
         </button>
 
@@ -73,7 +73,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
           </div>
           <div>
             <div className="font-bold text-sm text-text transition-colors group-hover:text-text">Partidos &amp; Desafíos</div>
-            <div className="text-[0.65rem] text-text-muted mt-0.5">Historial y fechas en juego</div>
+            <div className="text-[0.72rem] text-text-muted mt-0.5">Historial y fechas en juego</div>
           </div>
         </button>
 
@@ -86,7 +86,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
           </div>
           <div>
             <div className="font-bold text-sm text-text transition-colors group-hover:text-text">Estadísticas Pro</div>
-            <div className="text-[0.65rem] text-text-muted mt-0.5">Top 10, invictos y rachas</div>
+            <div className="text-[0.72rem] text-text-muted mt-0.5">Top 10, invictos y rachas</div>
           </div>
         </button>
       </div>
@@ -126,7 +126,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
                     <div className="flex-1 min-w-0 pl-0.5">
                       <div className="font-semibold text-xs text-text truncate tracking-wide">{p.nombre}</div>
                     </div>
-                    <span className={`cat-badge cat-${playerCat.toLowerCase()} text-[0.55rem] font-mono font-bold`}>CAT {playerCat}</span>
+                    <span className={`cat-badge cat-${playerCat.toLowerCase()} text-[0.65rem] font-mono font-bold`}>CAT {playerCat}</span>
                   </div>
                 );
               })
@@ -177,7 +177,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
       <div className="space-y-3">
         <div className="flex items-center gap-2 text-text-muted px-1">
           <Megaphone size={14} className="text-[#E8521A]" />
-          <span className="text-[0.65rem] font-bold tracking-widest uppercase font-mono">Comunicados Oficiales</span>
+          <span className="text-[0.72rem] font-bold tracking-widest uppercase font-mono">Comunicados Oficiales</span>
         </div>
 
         {loading ? (

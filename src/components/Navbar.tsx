@@ -52,7 +52,7 @@ export function Navbar({ activeTab, onTabChange, lastUpdated, loading, onRefresh
               <div className="font-display text-[1.4rem] tracking-wide text-text">
                 RANKING <span className="text-[#E8521A]">2026</span>
               </div>
-              <div className="text-[0.58rem] text-text-muted tracking-[0.22em] uppercase font-mono">
+              <div className="text-[0.65rem] text-text-muted tracking-[0.22em] uppercase font-mono">
                 Asoc. Tucumana de Squash
               </div>
             </div>
@@ -72,7 +72,7 @@ export function Navbar({ activeTab, onTabChange, lastUpdated, loading, onRefresh
               >
                 {t.label}
                 {badgeFor(t.key) && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 bg-[#E8521A] text-white text-[0.55rem] font-bold rounded-full flex items-center justify-center px-1">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 bg-[#E8521A] text-white text-[0.65rem] font-bold rounded-full flex items-center justify-center px-1">
                     {badgeFor(t.key)}
                   </span>
                 )}
@@ -89,7 +89,7 @@ export function Navbar({ activeTab, onTabChange, lastUpdated, loading, onRefresh
                   loading ? 'bg-[#f5a623] animate-pulse' : lastUpdated ? 'bg-[#4dff91] animate-[pulseDot_3s_ease-in-out_infinite]' : 'bg-text-muted'
                 }`}
               />
-              <span className="text-[0.65rem] text-text-muted font-mono">{syncText}</span>
+              <span className="text-[0.72rem] text-text-muted font-mono">{syncText}</span>
               <button
                 onClick={onRefresh}
                 className={`text-text-muted hover:text-text-subtle transition-colors ${loading ? 'animate-spin' : ''}`}
@@ -134,7 +134,7 @@ export function Navbar({ activeTab, onTabChange, lastUpdated, loading, onRefresh
               >
                 <span>{t.label}</span>
                 {badgeFor(t.key) && (
-                  <span className="min-w-[20px] h-5 bg-[#E8521A] text-white text-[0.6rem] font-bold rounded-full flex items-center justify-center px-1.5">
+                  <span className="min-w-[20px] h-5 bg-[#E8521A] text-white text-[0.68rem] font-bold rounded-full flex items-center justify-center px-1.5">
                     {badgeFor(t.key)}
                   </span>
                 )}
@@ -144,7 +144,7 @@ export function Navbar({ activeTab, onTabChange, lastUpdated, loading, onRefresh
             {/* Sync in mobile menu */}
             <div className="px-6 py-3 border-t border-surface-3 flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rounded-full ${loading ? 'bg-[#f5a623] animate-pulse' : 'bg-[#4dff91]'}`} />
-              <span className="text-[0.65rem] text-text-muted font-mono">{syncText}</span>
+              <span className="text-[0.72rem] text-text-muted font-mono">{syncText}</span>
             </div>
           </nav>
         </div>

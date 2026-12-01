@@ -27,7 +27,7 @@ function MatchCard({ m, placeholder1, placeholder2, highlight }: {
     const perdio = hayGanador && nombre && !gano;
     return (
       <div className={`flex items-center gap-2 px-3 py-2 ${gano ? 'bg-[rgba(232,82,26,0.08)]' : ''}`}>
-        <span className="w-6 text-[0.6rem] font-mono text-text-muted text-right flex-shrink-0">
+        <span className="w-6 text-[0.68rem] font-mono text-text-muted text-right flex-shrink-0">
           {seed ? `#${seed}` : ''}
         </span>
         <span className={`flex-1 text-xs truncate ${
@@ -49,7 +49,7 @@ function MatchCard({ m, placeholder1, placeholder2, highlight }: {
       <div className="h-px bg-surface-3" />
       {fila(m.jugador2, m.seed2, m.games2, placeholder2)}
       {(m.dia || m.hora || m.sede || esWO) && (
-        <div className="flex items-center gap-2 px-3 py-1.5 border-t border-surface-3 bg-background/40 text-[0.6rem] font-mono text-text-muted">
+        <div className="flex items-center gap-2 px-3 py-1.5 border-t border-surface-3 bg-background/40 text-[0.68rem] font-mono text-text-muted">
           {esWO && <span className="text-[#f5a623] font-bold">W.O.</span>}
           {(m.dia || m.hora) && (
             <span className="flex items-center gap-1">
@@ -67,7 +67,7 @@ function RondaHeader({ r }: { r: RondaConfig }) {
   return (
     <div className="mb-2">
       <div className="font-display text-lg tracking-wide text-text uppercase leading-none">{r.label}</div>
-      <div className="text-[0.6rem] font-mono text-text-muted mt-1">{r.cuando}</div>
+      <div className="text-[0.68rem] font-mono text-text-muted mt-1">{r.cuando}</div>
     </div>
   );
 }
@@ -79,6 +79,7 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
   const cfg = getBombo(bombo);
 
   const jugadores = useMemo(() => jugadoresDelBombo(data.rankingData || [], bombo), [data.rankingData, bombo]);
+  const suplentes = jugadores.slice(cfg.clasifican);
   const delBombo = matches.filter(m => m.bombo === bombo);
   const hayCruces = delBombo.some(m => m.jugador1 || m.jugador2);
 
@@ -128,7 +129,7 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
             <Crown size={24} />
           </div>
           <div>
-            <div className="text-[0.6rem] font-bold tracking-widest uppercase text-text-muted">Campeón Bombo {bombo} · 2026</div>
+            <div className="text-[0.68rem] font-bold tracking-widest uppercase text-text-muted">Campeón Bombo {bombo} · 2026</div>
             <div className="font-display text-2xl sm:text-3xl text-text tracking-wide">{campeon}</div>
           </div>
         </div>
@@ -136,9 +137,9 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
 
       {/* INFO DEL BOMBO */}
       <div className="glass-card rounded-2xl p-4 border border-surface-3/30 grid grid-cols-3 gap-3 text-center">
-        <div><div className="font-display text-2xl text-text">{cfg.participantes}</div><div className="section-label !tracking-normal !text-[0.6rem] sm:!text-xs sm:!tracking-widest">Participantes</div></div>
-        <div><div className="font-display text-2xl" style={{ color: CAT_COLOR[bombo] }}>{cfg.clasifican}</div><div className="section-label !tracking-normal !text-[0.6rem] sm:!text-xs sm:!tracking-widest">Clasifican</div></div>
-        <div><div className="font-display text-2xl text-text">1°–4°</div><div className="section-label !tracking-normal !text-[0.6rem] sm:!text-xs sm:!tracking-widest">Directo a cuartos</div></div>
+        <div><div className="font-display text-2xl text-text">{cfg.participantes}</div><div className="section-label !tracking-normal !text-[0.68rem] sm:!text-xs sm:!tracking-widest">Participantes</div></div>
+        <div><div className="font-display text-2xl" style={{ color: CAT_COLOR[bombo] }}>{cfg.clasifican}</div><div className="section-label !tracking-normal !text-[0.68rem] sm:!text-xs sm:!tracking-widest">Clasifican</div></div>
+        <div><div className="font-display text-2xl text-text">1°–4°</div><div className="section-label !tracking-normal !text-[0.68rem] sm:!text-xs sm:!tracking-widest">Directo a cuartos</div></div>
       </div>
 
       {loading ? (
@@ -159,7 +160,7 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
           {previas.map(r => (
             <div key={r.ronda} className="glass-card rounded-2xl p-4 border border-surface-3/30">
               <RondaHeader r={r} />
-              <div className="text-[0.65rem] text-text-muted mb-3">{r.detalle}</div>
+              <div className="text-[0.72rem] text-text-muted mb-3">{r.detalle}</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {Array.from({ length: r.partidos }, (_, i) => (
                   <MatchCard
@@ -197,7 +198,7 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
                 </div>
               ))}
             </div>
-            <p className="text-[0.6rem] text-text-muted mt-4 leading-relaxed">
+            <p className="text-[0.68rem] text-text-muted mt-4 leading-relaxed">
               Los cabezas de serie (#1 y #2 del bombo) van en mitades opuestas y solo pueden cruzarse en la final.
               Una vez sorteados los cuartos, el cuadro queda fijo hasta la final. Todos los partidos al mejor de 5 games.
             </p>
@@ -210,21 +211,41 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
                 <Users size={16} className="text-text-subtle" />
                 <h3 className="font-bold text-sm text-text uppercase tracking-wider">Clasificados según ranking</h3>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {jugadores.slice(0, cfg.clasifican).map(j => {
                   const etapa = j.posBombo <= 4 ? 'Directo a cuartos'
                     : cfg.clasifican === 16 && j.posBombo <= 8 ? '2ª ronda previa'
                     : cfg.clasifican === 16 ? '1ª ronda previa' : 'Fase previa';
                   return (
-                    <div key={j.nombre} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-2/40 border border-surface-3/30">
-                      <span className="w-6 text-right font-mono text-[0.65rem] text-text-muted">{j.posBombo}°</span>
+                    <div key={j.nombre} className="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-2/40 border border-surface-3/30">
+                      <span className="w-6 text-right font-mono text-[0.72rem] text-text-muted">{j.posBombo}°</span>
                       <span className="flex-1 text-xs font-semibold text-text truncate">{j.nombre}</span>
-                      <span className={`text-[0.55rem] font-bold uppercase tracking-wider ${j.posBombo <= 4 ? 'text-[#E8521A]' : 'text-text-muted'}`}>{etapa}</span>
+                      <span className={`text-[0.65rem] font-bold uppercase tracking-wider ${j.posBombo <= 4 ? 'text-[#E8521A]' : 'text-text-muted'}`}>{etapa}</span>
                     </div>
                   );
                 })}
               </div>
-              <p className="text-[0.6rem] text-text-muted mt-3">
+
+              {/* SUPLENTES EN ORDEN DE RANKING */}
+              {suplentes.length > 0 && (
+                <>
+                  <div className="flex items-center gap-2 mt-6 mb-3">
+                    <h3 className="font-bold text-sm text-text uppercase tracking-wider">Suplentes</h3>
+                    <span className="text-[0.68rem] text-text-muted">en orden de ingreso</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {suplentes.map((j, i) => (
+                      <div key={j.nombre} className="flex items-center gap-3 px-3 py-2 rounded-lg border border-dashed border-surface-3/60">
+                        <span className="w-6 text-right font-mono text-[0.72rem] text-text-muted">{j.posBombo}°</span>
+                        <span className="flex-1 text-xs font-semibold text-text-subtle truncate">{j.nombre}</span>
+                        <span className="text-[0.65rem] font-bold uppercase tracking-wider text-[#f5a623]">{i + 1}° suplente</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              <p className="text-[0.68rem] text-text-muted mt-4">
                 Si un clasificado no puede participar, se corre el ranking y entra el siguiente jugador disponible.
               </p>
             </div>

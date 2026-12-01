@@ -21,7 +21,7 @@ function AvisosPanel({ avisos }: { avisos: any[] }) {
         <h2 className="font-display text-2xl sm:text-3xl text-text tracking-wide uppercase">
           Comunicados <span className="text-[#E8521A]">📣</span>
         </h2>
-        <div className="text-[0.65rem] font-bold tracking-widest uppercase text-text-muted mt-0.5">
+        <div className="text-[0.72rem] font-bold tracking-widest uppercase text-text-muted mt-0.5">
           Novedades y avisos de la organización
         </div>
       </div>
@@ -69,7 +69,7 @@ function ReglamentoPanel() {
         <h2 className="font-display text-2xl sm:text-3xl text-text tracking-wide uppercase">
           Reglamento <span className="text-[#E8521A]">📋</span>
         </h2>
-        <div className="text-[0.65rem] font-bold tracking-widest uppercase text-text-muted mt-0.5">
+        <div className="text-[0.72rem] font-bold tracking-widest uppercase text-text-muted mt-0.5">
           Temporada 2026 · Asociación Tucumana de Squash
         </div>
       </div>
@@ -77,7 +77,7 @@ function ReglamentoPanel() {
       <div className="space-y-3.5 text-xs text-text-subtle leading-relaxed max-h-[600px] overflow-y-auto pr-2 no-scrollbar pb-4">
         {reglas.map((regla, idx) => (
           <div key={idx} className="p-3.5 rounded-xl bg-surface-2/40 border border-surface-3/20 flex gap-3 items-start">
-            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#E8521A]/10 text-[#E8521A] flex items-center justify-center font-bold text-[0.65rem] mt-0.5">
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#E8521A]/10 text-[#E8521A] flex items-center justify-center font-bold text-[0.72rem] mt-0.5">
               {idx + 1}
             </span>
             <p className="pt-1">{regla}</p>
@@ -249,7 +249,7 @@ export default function App() {
       <footer className="w-full text-center py-6 border-t border-surface-3/10 mt-auto">
         <button 
           onClick={() => handleTabChange('admin')}
-          className="text-[0.65rem] text-text-muted uppercase tracking-widest hover:text-[#E8521A] transition-colors"
+          className="text-[0.72rem] text-text-muted uppercase tracking-widest hover:text-[#E8521A] transition-colors"
         >
           ⚙️ Consola de Organización
         </button>

@@ -64,28 +64,28 @@ function SlotEditor({ match, titulo, jugadores, clasifican, busy, onSave }: {
   };
 
   const estadoTag = match.estado === 'wo'
-    ? <span className="text-[0.55rem] font-bold text-[#f5a623] border border-[#f5a623]/30 bg-[#f5a623]/10 rounded-sm px-1.5 py-0.5">W.O. · gana {match.ganador}</span>
+    ? <span className="text-[0.65rem] font-bold text-[#f5a623] border border-[#f5a623]/30 bg-[#f5a623]/10 rounded-sm px-1.5 py-0.5">W.O. · gana {match.ganador}</span>
     : match.estado === 'jugado'
-    ? <span className="text-[0.55rem] font-bold text-green-400 border border-green-500/20 bg-green-500/10 rounded-sm px-1.5 py-0.5">Jugado · gana {match.ganador}</span>
-    : <span className="text-[0.55rem] font-bold text-text-muted border border-surface-4 rounded-sm px-1.5 py-0.5">Pendiente</span>;
+    ? <span className="text-[0.65rem] font-bold text-green-400 border border-green-500/20 bg-green-500/10 rounded-sm px-1.5 py-0.5">Jugado · gana {match.ganador}</span>
+    : <span className="text-[0.65rem] font-bold text-text-muted border border-surface-4 rounded-sm px-1.5 py-0.5">Pendiente</span>;
 
   return (
     <div className="bg-background/50 border border-surface-3/60 rounded-xl p-3 space-y-2">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <span className="text-[0.65rem] font-bold uppercase tracking-wider text-text-subtle">{titulo}</span>
+        <span className="text-[0.72rem] font-bold uppercase tracking-wider text-text-subtle">{titulo}</span>
         {estadoTag}
       </div>
 
       <div className="grid grid-cols-[1fr_52px] gap-2 items-end">
-        <div><label className="block text-[0.6rem] text-text-muted mb-0.5">Jugador 1</label>
+        <div><label className="block text-[0.68rem] text-text-muted mb-0.5">Jugador 1</label>
           <select value={j1} onChange={e => setJ1(e.target.value)} className={inputCls}>
             <option value="">— A definir —</option>{opciones(j1)}
           </select>
         </div>
-        <div><label className="block text-[0.6rem] text-text-muted mb-0.5">Games</label>
+        <div><label className="block text-[0.68rem] text-text-muted mb-0.5">Games</label>
           <input type="number" min={0} max={3} value={g1} onChange={e => setG1(e.target.value)} className={`${inputCls} text-center font-mono`} />
         </div>
-        <div><label className="block text-[0.6rem] text-text-muted mb-0.5">Jugador 2</label>
+        <div><label className="block text-[0.68rem] text-text-muted mb-0.5">Jugador 2</label>
           <select value={j2} onChange={e => setJ2(e.target.value)} className={inputCls}>
             <option value="">— A definir —</option>{opciones(j2)}
           </select>
@@ -96,39 +96,39 @@ function SlotEditor({ match, titulo, jugadores, clasifican, busy, onSave }: {
       </div>
 
       <div className="grid grid-cols-3 gap-2">
-        <div><label className="block text-[0.6rem] text-text-muted mb-0.5">Día</label>
+        <div><label className="block text-[0.68rem] text-text-muted mb-0.5">Día</label>
           <input type="date" value={dia} onChange={e => setDia(e.target.value)} className={`${inputCls} font-mono`} />
         </div>
-        <div><label className="block text-[0.6rem] text-text-muted mb-0.5">Hora</label>
+        <div><label className="block text-[0.68rem] text-text-muted mb-0.5">Hora</label>
           <input type="text" value={hora} onChange={e => setHora(e.target.value)} placeholder="19:00" className={`${inputCls} font-mono`} />
         </div>
-        <div><label className="block text-[0.6rem] text-text-muted mb-0.5">Sede</label>
+        <div><label className="block text-[0.68rem] text-text-muted mb-0.5">Sede</label>
           <input type="text" value={sede} onChange={e => setSede(e.target.value)} placeholder="Único Sport" className={inputCls} />
         </div>
       </div>
 
       <div className="flex flex-wrap gap-1.5 pt-1">
         <button type="button" disabled={busy} onClick={() => onSave(draft(), 'guardar')}
-          className="bg-[#E8521A] hover:bg-[#ff6b36] text-white text-[0.65rem] font-bold px-3 py-1.5 rounded-md flex items-center gap-1 disabled:opacity-40 transition-all">
+          className="bg-[#E8521A] hover:bg-[#ff6b36] text-white text-[0.72rem] font-bold px-3 py-1.5 rounded-md flex items-center gap-1 disabled:opacity-40 transition-all">
           <Save size={11} /> Guardar
         </button>
         <button type="button" disabled={busy || !j1 || !j2} onClick={() => onSave(draft(), 'wo1')}
-          className="bg-surface-3 hover:bg-surface-4 text-[#f5a623] text-[0.65rem] font-bold px-2.5 py-1.5 rounded-md disabled:opacity-30 transition-all">
+          className="bg-surface-3 hover:bg-surface-4 text-[#f5a623] text-[0.72rem] font-bold px-2.5 py-1.5 rounded-md disabled:opacity-30 transition-all">
           W.O. gana J1
         </button>
         <button type="button" disabled={busy || !j1 || !j2} onClick={() => onSave(draft(), 'wo2')}
-          className="bg-surface-3 hover:bg-surface-4 text-[#f5a623] text-[0.65rem] font-bold px-2.5 py-1.5 rounded-md disabled:opacity-30 transition-all">
+          className="bg-surface-3 hover:bg-surface-4 text-[#f5a623] text-[0.72rem] font-bold px-2.5 py-1.5 rounded-md disabled:opacity-30 transition-all">
           W.O. gana J2
         </button>
         {match.estado !== 'pendiente' && (
           <button type="button" disabled={busy} onClick={() => onSave(draft(), 'limpiarResultado')}
-            className="bg-surface-3 hover:bg-surface-4 text-text-subtle text-[0.65rem] px-2.5 py-1.5 rounded-md flex items-center gap-1 disabled:opacity-30 transition-all">
+            className="bg-surface-3 hover:bg-surface-4 text-text-subtle text-[0.72rem] px-2.5 py-1.5 rounded-md flex items-center gap-1 disabled:opacity-30 transition-all">
             <Eraser size={11} /> Borrar resultado
           </button>
         )}
         {match.id && (
           <button type="button" disabled={busy} onClick={() => onSave(draft(), 'vaciar')}
-            className="ml-auto text-red-400 hover:text-red-300 text-[0.65rem] px-2 py-1.5 flex items-center gap-1 disabled:opacity-30 transition-all">
+            className="ml-auto text-red-400 hover:text-red-300 text-[0.72rem] px-2 py-1.5 flex items-center gap-1 disabled:opacity-30 transition-all">
             <X size={11} /> Vaciar
           </button>
         )}
@@ -259,14 +259,14 @@ export function PlayoffsAdmin({ data }: PlayoffsAdminProps) {
         </div>
       </div>
 
-      <p className="text-[0.7rem] text-text-muted leading-relaxed">
+      <p className="text-[0.75rem] text-text-muted leading-relaxed">
         Cargá a mano los cruces que salgan del sorteo. Bombo {bombo}: clasifican {cfg.clasifican} de {cfg.participantes}.
         Los jugadores aparecen con su puesto dentro del bombo (#). Al cargar un resultado de cuartos o semis, el ganador pasa solo a la ronda siguiente.
         Los ganadores de la fase previa se ubican en cuartos según el sorteo.
       </p>
 
       {status && (
-        <div className={`p-2.5 rounded-xl text-[0.7rem] font-semibold flex items-center gap-2 border ${status.type === 'success' ? 'bg-green-500/10 border-green-500/20 text-green-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
+        <div className={`p-2.5 rounded-xl text-[0.75rem] font-semibold flex items-center gap-2 border ${status.type === 'success' ? 'bg-green-500/10 border-green-500/20 text-green-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
           {status.type === 'success' ? <CheckCircle size={13} /> : <AlertTriangle size={13} />} {status.text}
           <button type="button" onClick={() => setStatus(null)} className="ml-auto"><X size={12} /></button>
         </div>
@@ -275,7 +275,7 @@ export function PlayoffsAdmin({ data }: PlayoffsAdminProps) {
       {error ? (
         <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs space-y-1">
           <div className="font-bold flex items-center gap-1.5"><AlertTriangle size={13} /> No se pudo leer la tabla "playoffs".</div>
-          <div className="text-[0.7rem] text-text-muted">Corré el script <span className="font-mono">supabase/playoffs.sql</span> en el SQL Editor de Supabase. Detalle: {error}</div>
+          <div className="text-[0.75rem] text-text-muted">Corré el script <span className="font-mono">supabase/playoffs.sql</span> en el SQL Editor de Supabase. Detalle: {error}</div>
         </div>
       ) : (
         cfg.rondas.map(r => {
@@ -284,13 +284,13 @@ export function PlayoffsAdmin({ data }: PlayoffsAdminProps) {
             <div key={r.ronda} className="space-y-2">
               <div className="flex items-baseline justify-between gap-2 flex-wrap">
                 <div className="text-xs font-bold uppercase tracking-wider text-text">{r.label}</div>
-                <div className="text-[0.6rem] font-mono text-text-muted">{r.detalle} · {r.cuando}</div>
+                <div className="text-[0.68rem] font-mono text-text-muted">{r.detalle} · {r.cuando}</div>
               </div>
               {r.ronda === 'cuartos' && avisosCuartos.map(a => (
-                <div key={a} className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[0.65rem] flex gap-1.5"><AlertTriangle size={12} className="flex-shrink-0 mt-0.5" /> {a}</div>
+                <div key={a} className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[0.72rem] flex gap-1.5"><AlertTriangle size={12} className="flex-shrink-0 mt-0.5" /> {a}</div>
               ))}
               {dup.length > 0 && (
-                <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[0.65rem] flex gap-1.5"><AlertTriangle size={12} className="flex-shrink-0 mt-0.5" /> Jugador repetido en esta ronda: {dup.join(', ')}</div>
+                <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[0.72rem] flex gap-1.5"><AlertTriangle size={12} className="flex-shrink-0 mt-0.5" /> Jugador repetido en esta ronda: {dup.join(', ')}</div>
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {Array.from({ length: r.partidos }, (_, i) => (

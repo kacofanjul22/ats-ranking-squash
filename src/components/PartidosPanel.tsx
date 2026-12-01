@@ -174,20 +174,20 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
           <div className="absolute top-0 left-0 w-1 h-full bg-[#E8521A]" />
           <div className="flex items-center justify-between gap-4 flex-wrap mb-3">
             <div>
-              <div className="text-[0.6rem] text-text-muted tracking-wider uppercase mb-1 flex items-center gap-1">
+              <div className="text-[0.68rem] text-text-muted tracking-wider uppercase mb-1 flex items-center gap-1">
                 <Clock size={10} className="text-[#E8521A]" /> Etapa Oficial Activa
               </div>
               <div className="font-semibold text-sm text-[#E8521A]">{selectedFecha} <span className="text-text-subtle/80 font-normal font-sans">— {labelPeriodo}</span></div>
             </div>
             <div className="text-right">
-              <div className="text-[0.6rem] text-text-muted tracking-wider uppercase mb-1">Tiempo restante</div>
+              <div className="text-[0.68rem] text-text-muted tracking-wider uppercase mb-1">Tiempo restante</div>
               <div className="font-semibold text-sm text-text bg-surface-3/40 px-2 py-0.5 rounded-md border border-white/5 inline-block font-mono">{diasRestantes} día{diasRestantes !== 1 ? 's' : ''}</div>
             </div>
           </div>
           <div className="h-1.5 bg-surface-4 rounded-full overflow-hidden">
             <div className="h-full bg-gradient-to-r from-[#E8521A] to-[#ff7a45] rounded-full transition-all duration-700" style={{ width: `${pct}%` }} />
           </div>
-          <div className="text-right text-[0.6rem] text-text-muted mt-1 font-mono">{pct}% del período transcurrido</div>
+          <div className="text-right text-[0.68rem] text-text-muted mt-1 font-mono">{pct}% del período transcurrido</div>
         </div>
       ) : (
         <div className="rounded-2xl border border-surface-3/60 bg-surface-2/40 p-4 text-center text-xs text-text-muted backdrop-blur-xs">
@@ -208,7 +208,7 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
             ) : (
               <div className={`stat-value text-3xl sm:text-4xl font-mono ${s.color}`}>{s.val}</div>
             )}
-            <div className="text-[0.6rem] text-text-muted tracking-wider uppercase mt-1 font-medium">{s.label}</div>
+            <div className="text-[0.68rem] text-text-muted tracking-wider uppercase mt-1 font-medium">{s.label}</div>
           </div>
         ))}
       </div>
@@ -256,7 +256,7 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
                   <span className={`rank-num text-sm font-bold leading-none ${isSpecial ? 'text-[#ffc107]' : 'text-[#E8521A]'}`}>
                     {d.posDes || '?'}
                   </span>
-                  <span className="text-text-muted text-[0.45rem] opacity-40">↕</span>
+                  <span className="text-text-muted text-[0.65rem] opacity-40">↕</span>
                   <span className="rank-num text-sm font-bold leading-none text-text-subtle">
                     {d.posAce || '?'}
                   </span>
@@ -268,9 +268,9 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
                     {d.nombreDes}
                   </div>
                   <div className="flex items-center gap-2 my-0.5">
-                    <span className="text-[0.5rem] text-text-muted font-mono uppercase tracking-widest opacity-50">VS</span>
+                    <span className="text-[0.65rem] text-text-muted font-mono uppercase tracking-widest opacity-50">VS</span>
                     {isSpecial && (
-                      <span className="bg-[#ffc107]/10 text-[#ffc107] border border-[#ffc107]/20 text-[0.55rem] font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-widest animate-pulse flex items-center gap-1">
+                      <span className="bg-[#ffc107]/10 text-[#ffc107] border border-[#ffc107]/20 text-[0.65rem] font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-widest animate-pulse flex items-center gap-1">
                         <Trophy size={8} /> Partido por el #1
                       </span>
                     )}
@@ -287,11 +287,11 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
                     <div className={`rank-num text-lg font-bold leading-tight ${!d.winnerIsD ? 'text-[#4dff91] drop-shadow-[0_0_6px_rgba(77,255,145,0.2)]' : 'text-text-muted'}`}>{d.ga}</div>
                   </div>
                 ) : d.isNoJugado ? (
-                  <span className="flex-shrink-0 px-2.5 py-1 rounded-lg text-[0.6rem] font-bold uppercase tracking-wider border bg-surface-3/50 text-text-muted border-surface-4/40">
+                  <span className="flex-shrink-0 px-2.5 py-1 rounded-lg text-[0.68rem] font-bold uppercase tracking-wider border bg-surface-3/50 text-text-muted border-surface-4/40">
                     No Jugado
                   </span>
                 ) : (
-                  <span className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[0.6rem] font-bold uppercase tracking-wider border transition-all ${
+                  <span className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[0.68rem] font-bold uppercase tracking-wider border transition-all ${
                     isSpecial ? 'bg-[#ffc107]/10 text-[#ffc107] border-[#ffc107]/30 shadow-[0_0_8px_rgba(255,193,7,0.1)]' : 'bg-surface-3 text-text-muted border-transparent group-hover:border-surface-4'
                   }`}>
                     Pendiente

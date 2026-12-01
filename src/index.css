@@ -28,12 +28,18 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Escala general: todo lo medido en rem (textos y espacios) crece en proporción */
   html {
     scroll-behavior: smooth;
+    font-size: 106.25%; /* 17px */
+  }
+  @media (min-width: 768px) {
+    html { font-size: 112.5%; } /* 18px */
   }
 
   body {
     @apply bg-surface text-text font-body;
+    line-height: 1.55;
     background-color: #111111;
     min-height: 100vh;
     overflow-x: hidden;

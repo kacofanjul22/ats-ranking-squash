@@ -160,7 +160,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
       </div>
 
       {/* REFERENCIAS DE VARIACIÓN */}
-      <div className="flex gap-3 flex-wrap text-[0.65rem] text-text-muted items-center px-1">
+      <div className="flex gap-3 flex-wrap text-[0.72rem] text-text-muted items-center px-1">
         <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-sm bg-[rgba(232,82,26,0.12)] border border-[rgba(232,82,26,0.4)]" />
           Top 8 cat.
@@ -229,7 +229,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
             if (hasMulti && !isFirst) {
               const prev = prevMap[norm(p.nombre)];
               if (prev === undefined) {
-                varPrev = <span className="text-[0.6rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded-sm">NEW</span>;
+                varPrev = <span className="text-[0.68rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded-sm">NEW</span>;
               } else {
                 const d = prev - currentPosNum;
                 if (d > 0)      varPrev = <span className="text-[#4dff91] font-bold text-xs">▲{d}</span>;
@@ -242,7 +242,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
             if (hasMulti && curIdx > 0) {
               const first = firstMap[norm(p.nombre)];
               if (first === undefined) {
-                varInicio = <span className="text-[0.6rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded-sm">NEW</span>;
+                varInicio = <span className="text-[0.68rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded-sm">NEW</span>;
               } else {
                 const d = first - currentPosNum;
                 if (d > 0)      varInicio = <span className="text-[#E8521A] font-bold text-xs">△{d}</span>;
@@ -285,7 +285,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
                       <span className={`cat-badge cat-${p.categoria.toLowerCase()}`}>CAT {p.categoria}</span>
                     )}
                     {catFilter === 'todos' && catPos > 0 && (
-                      <span className="text-[0.58rem] text-text-muted font-sans flex items-center gap-0.5">
+                      <span className="text-[0.65rem] text-text-muted font-sans flex items-center gap-0.5">
                         {isTop1 ? <Trophy size={9} className="text-[#ffc107] inline" /> : '#'}
                         {catPos} en cat.
                       </span>
@@ -308,7 +308,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
                         <span className="text-text-muted mx-0.5 opacity-40">/</span>
                         <span className="text-[#ff5c5c]">{losses}P</span>
                       </div>
-                      <div className={`text-[0.68rem] font-extrabold ${dif > 0 ? 'text-[#E8521A]' : dif < 0 ? 'text-[#ff5c5c]' : 'text-text-muted'}`}>
+                      <div className={`text-[0.75rem] font-extrabold ${dif > 0 ? 'text-[#E8521A]' : dif < 0 ? 'text-[#ff5c5c]' : 'text-text-muted'}`}>
                         {dif > 0 ? `+${dif}` : dif} DG
                       </div>
                     </>

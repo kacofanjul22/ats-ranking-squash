@@ -40,7 +40,7 @@ function StatRankList({ title, icon, items, renderValue, loading }: {
               <span className="rank-num text-sm text-text-muted w-5 text-right font-mono">{idx + 1}</span>
               <div className="flex-1 min-w-0">
                 <div className="font-medium text-xs text-text truncate">{p.nombre}</div>
-                {p.cat && <span className={`cat-badge cat-${p.cat.toLowerCase()} text-[0.55rem] px-1 mt-0.5`}>CAT {p.cat}</span>}
+                {p.cat && <span className={`cat-badge cat-${p.cat.toLowerCase()} text-[0.65rem] px-1 mt-0.5`}>CAT {p.cat}</span>}
               </div>
               <div className="text-right flex-shrink-0 font-mono text-xs font-bold">
                 {renderValue(p)}
@@ -170,7 +170,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
         <div className="glass-card rounded-2xl p-4 flex flex-col h-[240px] border border-surface-3/10">
           <div className="flex items-center gap-1.5 pb-2 border-b border-surface-3 mb-2 text-[#4dff91]">
             <TrendingUp size={15} />
-            <span className="text-[0.65rem] font-bold tracking-wider uppercase">Mayor Escalada (▲)</span>
+            <span className="text-[0.72rem] font-bold tracking-wider uppercase">Mayor Escalada (▲)</span>
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
@@ -190,7 +190,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
         <div className="glass-card rounded-2xl p-4 flex flex-col h-[240px] border border-surface-3/10">
           <div className="flex items-center gap-1.5 pb-2 border-b border-surface-3 mb-2 text-[#ff5c5c]">
             <TrendingDown size={15} />
-            <span className="text-[0.65rem] font-bold tracking-wider uppercase">Mayor Caída (▼)</span>
+            <span className="text-[0.72rem] font-bold tracking-wider uppercase">Mayor Caída (▼)</span>
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
@@ -210,7 +210,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
         <div className="glass-card rounded-2xl p-4 flex flex-col h-[240px] border border-surface-3/10">
           <div className="flex items-center gap-1.5 pb-2 border-b border-surface-3 mb-2 text-orange-400">
             <Sparkles size={15} />
-            <span className="text-[0.65rem] font-bold tracking-wider uppercase">Rachas Activas</span>
+            <span className="text-[0.72rem] font-bold tracking-wider uppercase">Rachas Activas</span>
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
@@ -230,7 +230,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
         <div className="glass-card rounded-2xl p-4 flex flex-col h-[240px] border border-surface-3/10">
           <div className="flex items-center gap-1.5 pb-2 border-b border-surface-3 mb-2 text-[#4fc3f7]">
             <Shield size={15} />
-            <span className="text-[0.65rem] font-bold tracking-wider uppercase">Arco Invicto (0 GC)</span>
+            <span className="text-[0.72rem] font-bold tracking-wider uppercase">Arco Invicto (0 GC)</span>
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
@@ -257,7 +257,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
                 key={c.key}
                 disabled={loading}
                 onClick={() => setCatFilter(c.key)}
-                className={`px-3 py-1 rounded-full text-[0.65rem] font-bold tracking-wider border transition-all ${
+                className={`px-3 py-1 rounded-full text-[0.72rem] font-bold tracking-wider border transition-all ${
                   catFilter === c.key
                     ? 'bg-[rgba(232,82,26,0.12)] text-[#E8521A] border-[rgba(232,82,26,0.4)] shadow-xs'
                     : 'bg-surface-2 text-text-muted border-surface-3 hover:border-surface-4 hover:text-text-subtle disabled:opacity-40'
@@ -289,7 +289,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
                   <th
                     key={col.key}
                     onClick={() => handleSort(col.key)}
-                    className="text-left px-3 py-3 text-[0.6rem] font-bold tracking-widest uppercase text-text-muted cursor-pointer hover:text-text-subtle whitespace-nowrap select-none transition-colors"
+                    className="text-left px-3 py-3 text-[0.68rem] font-bold tracking-widest uppercase text-text-muted cursor-pointer hover:text-text-subtle whitespace-nowrap select-none transition-colors"
                   >
                     {col.label}<SortIcon col={col.key} />
                   </th>

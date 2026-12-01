@@ -221,7 +221,7 @@ export function PlayerModal({ nombre, data, onClose }: PlayerModalProps) {
                 href={`https://wa.me/${String(phone).replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-1.5 text-[0.7rem] font-semibold text-[#25d366] bg-[rgba(37,211,102,0.1)] border border-[rgba(37,211,102,0.25)] px-2.5 py-1 rounded-lg hover:bg-[rgba(37,211,102,0.18)] transition-colors"
+                className="inline-flex items-center gap-1.5 mt-1.5 text-[0.75rem] font-semibold text-[#25d366] bg-[rgba(37,211,102,0.1)] border border-[rgba(37,211,102,0.25)] px-2.5 py-1 rounded-lg hover:bg-[rgba(37,211,102,0.18)] transition-colors"
               >
                 <MessageCircle size={11} />
                 WhatsApp
@@ -245,14 +245,14 @@ export function PlayerModal({ nombre, data, onClose }: PlayerModalProps) {
           ].map(s => (
             <div key={s.label} className="bg-surface-2 rounded-xl p-3 text-center border border-surface-3">
               <div className={`stat-value text-2xl ${s.color}`}>{s.val}</div>
-              <div className="text-[0.6rem] text-text-muted tracking-wider uppercase mt-1">{s.label}</div>
+              <div className="text-[0.68rem] text-text-muted tracking-wider uppercase mt-1">{s.label}</div>
             </div>
           ))}
         </div>
 
         {/* Gráfico de Evolución */}
         <div className="mb-5">
-          <div className="text-[0.6rem] text-text-muted tracking-widest uppercase mb-2 font-bold">Evolución de posición — #1 es la cima</div>
+          <div className="text-[0.68rem] text-text-muted tracking-widest uppercase mb-2 font-bold">Evolución de posición — #1 es la cima</div>
           <div className="bg-surface-2 rounded-xl p-3 border border-surface-3">
             <canvas ref={canvasRef} style={{ display: 'block', width: '100%' }} />
           </div>
@@ -260,7 +260,7 @@ export function PlayerModal({ nombre, data, onClose }: PlayerModalProps) {
 
         {/* Historial de Partidos */}
         <div>
-          <div className="text-[0.6rem] text-text-muted tracking-widest uppercase mb-2 font-bold">Partidos jugados</div>
+          <div className="text-[0.68rem] text-text-muted tracking-widest uppercase mb-2 font-bold">Partidos jugados</div>
           {myMatches.length === 0 ? (
             <div className="text-center py-4 text-text-muted text-sm">Sin partidos registrados</div>
           ) : (
@@ -278,7 +278,7 @@ export function PlayerModal({ nombre, data, onClose }: PlayerModalProps) {
                 const won = hasScore && myG !== null && oppG !== null && myG > oppG;
                 return (
                   <div key={i} className="flex items-center gap-3 py-2 border-b border-surface-3 last:border-0 text-sm">
-                    <span className="text-[0.6rem] text-text-muted font-mono min-w-[48px] flex-shrink-0">{m.fecha || '—'}</span>
+                    <span className="text-[0.68rem] text-text-muted font-mono min-w-[48px] flex-shrink-0">{m.fecha || '—'}</span>
                     <span className="flex-1 text-text-subtle truncate">{opp || '—'}</span>
                     {hasScore && myG !== null && oppG !== null && (
                       <span className={`font-bold text-sm flex-shrink-0 ${gd === 0 && ga === 0 ? 'text-text-muted' : won ? 'text-[#4dff91]' : 'text-[#ff5c5c]'}`}>
