@@ -1,9 +1,11 @@
+/// <reference types="vite/client" />
 import { createClient } from '@supabase/supabase-js';
 
-// Tu URL se genera directamente con tu Project ID de la captura
-const SUPABASE_URL = "https://gtncfigfudgjpicjerkj.supabase.co";
+// Proyecto de Supabase de la ATS. Se pueden sobrescribir con variables de entorno
+// (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY); la publishable key es publica por diseno.
+const supabaseUrl =
+  import.meta.env.VITE_SUPABASE_URL || 'https://ibowlhauciwljbcupkvz.supabase.co';
+const supabaseAnonKey =
+  import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_12sEqwFeiZAtUwCe7YVB4w_zZ44DzNV';
 
-// Recordá hacer clic en el iconito de "Copiar" al lado de tu Publishable Key (la que empieza con sb_publishable_)
-const SUPABASE_ANON_KEY = "sb_publishable_lmawVnT8FWyYWZ8NiLMUZQ_gX8IE8w5"; 
-
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
