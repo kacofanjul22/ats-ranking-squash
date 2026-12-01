@@ -164,8 +164,8 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
       {loading ? (
         <div className="glass-card rounded-2xl p-5 animate-pulse space-y-3">
           <div className="flex justify-between w-full">
-            <div className="h-3.5 bg-surface-3/50 rounded w-1/3" />
-            <div className="h-3.5 bg-surface-3/30 rounded w-16" />
+            <div className="h-3.5 bg-surface-3/50 rounded-sm w-1/3" />
+            <div className="h-3.5 bg-surface-3/30 rounded-sm w-16" />
           </div>
           <div className="h-2 bg-surface-4 rounded-full w-full" />
         </div>
@@ -190,7 +190,7 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
           <div className="text-right text-[0.6rem] text-text-muted mt-1 font-mono">{pct}% del período transcurrido</div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-surface-3/60 bg-surface-2/40 p-4 text-center text-xs text-text-muted backdrop-blur-sm">
+        <div className="rounded-2xl border border-surface-3/60 bg-surface-2/40 p-4 text-center text-xs text-text-muted backdrop-blur-xs">
           🔒 Historial Cerrado: La {selectedFecha} ({labelPeriodo}) se encuentra finalizada de forma oficial.
         </div>
       )}
@@ -204,7 +204,7 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
         ].map((s: any) => (
           <div key={s.label} className="glass-card rounded-2xl p-4 text-center border border-transparent transition-all group duration-300">
             {loading ? (
-              <div className="h-8 bg-surface-3/40 rounded w-12 mx-auto animate-pulse" />
+              <div className="h-8 bg-surface-3/40 rounded-sm w-12 mx-auto animate-pulse" />
             ) : (
               <div className={`stat-value text-3xl sm:text-4xl font-mono ${s.color}`}>{s.val}</div>
             )}
@@ -221,14 +221,14 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
             {[...Array(4)].map((_, idx) => (
               <div key={idx} className="rounded-2xl px-4 py-3.5 flex items-center gap-3 border border-surface-3/20 bg-surface-1/30 animate-pulse">
                 <div className="flex flex-col items-center gap-1 flex-shrink-0 min-w-[32px]">
-                  <div className="w-5 h-4 bg-surface-3/50 rounded" />
-                  <div className="w-2 h-2 bg-surface-3/20 rounded" />
-                  <div className="w-5 h-4 bg-surface-3/40 rounded" />
+                  <div className="w-5 h-4 bg-surface-3/50 rounded-sm" />
+                  <div className="w-2 h-2 bg-surface-3/20 rounded-sm" />
+                  <div className="w-5 h-4 bg-surface-3/40 rounded-sm" />
                 </div>
                 <div className="flex-1 space-y-2 min-w-0">
-                  <div className="h-3 bg-surface-3/50 rounded w-2/3 min-w-[130px]" />
-                  <div className="h-2 bg-surface-3/20 rounded w-6" />
-                  <div className="h-3 bg-surface-3/40 rounded w-1/2 min-w-[90px]" />
+                  <div className="h-3 bg-surface-3/50 rounded-sm w-2/3 min-w-[130px]" />
+                  <div className="h-2 bg-surface-3/20 rounded-sm w-6" />
+                  <div className="h-3 bg-surface-3/40 rounded-sm w-1/2 min-w-[90px]" />
                 </div>
                 <div className="w-14 h-7 bg-surface-3/30 rounded-lg flex-shrink-0" />
               </div>
@@ -270,7 +270,7 @@ export function PartidosPanel({ data }: PartidosPanelProps) {
                   <div className="flex items-center gap-2 my-0.5">
                     <span className="text-[0.5rem] text-text-muted font-mono uppercase tracking-widest opacity-50">VS</span>
                     {isSpecial && (
-                      <span className="bg-[#ffc107]/10 text-[#ffc107] border border-[#ffc107]/20 text-[0.55rem] font-bold px-1.5 py-0.5 rounded uppercase tracking-widest animate-pulse flex items-center gap-1">
+                      <span className="bg-[#ffc107]/10 text-[#ffc107] border border-[#ffc107]/20 text-[0.55rem] font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-widest animate-pulse flex items-center gap-1">
                         <Trophy size={8} /> Partido por el #1
                       </span>
                     )}

@@ -64,10 +64,10 @@ function SlotEditor({ match, titulo, jugadores, clasifican, busy, onSave }: {
   };
 
   const estadoTag = match.estado === 'wo'
-    ? <span className="text-[0.55rem] font-bold text-[#f5a623] border border-[#f5a623]/30 bg-[#f5a623]/10 rounded px-1.5 py-0.5">W.O. · gana {match.ganador}</span>
+    ? <span className="text-[0.55rem] font-bold text-[#f5a623] border border-[#f5a623]/30 bg-[#f5a623]/10 rounded-sm px-1.5 py-0.5">W.O. · gana {match.ganador}</span>
     : match.estado === 'jugado'
-    ? <span className="text-[0.55rem] font-bold text-green-400 border border-green-500/20 bg-green-500/10 rounded px-1.5 py-0.5">Jugado · gana {match.ganador}</span>
-    : <span className="text-[0.55rem] font-bold text-text-muted border border-surface-4 rounded px-1.5 py-0.5">Pendiente</span>;
+    ? <span className="text-[0.55rem] font-bold text-green-400 border border-green-500/20 bg-green-500/10 rounded-sm px-1.5 py-0.5">Jugado · gana {match.ganador}</span>
+    : <span className="text-[0.55rem] font-bold text-text-muted border border-surface-4 rounded-sm px-1.5 py-0.5">Pendiente</span>;
 
   return (
     <div className="bg-background/50 border border-surface-3/60 rounded-xl p-3 space-y-2">

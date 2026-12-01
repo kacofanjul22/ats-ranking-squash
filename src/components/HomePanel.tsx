@@ -105,10 +105,10 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
               /* Skeleton Loader para filas Express */
               [...Array(5)].map((_, idx) => (
                 <div key={idx} className="flex items-center gap-3 py-2 px-2 rounded-xl bg-surface-2/20 animate-pulse">
-                  <div className="w-4 h-4 bg-surface-3/40 rounded flex-shrink-0 mx-0.5" />
+                  <div className="w-4 h-4 bg-surface-3/40 rounded-sm flex-shrink-0 mx-0.5" />
                   <div className="w-6 h-6 rounded-full bg-surface-3/40 border border-white/5 flex-shrink-0" />
-                  <div className="h-3.5 bg-surface-3/50 rounded w-1/2 flex-1" />
-                  <div className="w-10 h-4 bg-surface-3/20 rounded flex-shrink-0" />
+                  <div className="h-3.5 bg-surface-3/50 rounded-sm w-1/2 flex-1" />
+                  <div className="w-10 h-4 bg-surface-3/20 rounded-sm flex-shrink-0" />
                 </div>
               ))
             ) : top10Players.length === 0 ? (
@@ -146,8 +146,8 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
               [...Array(4)].map((_, idx) => (
                 <div key={idx} className="p-2.5 rounded-xl bg-surface-2/20 text-xs flex items-center justify-between gap-2 animate-pulse">
                   <div className="flex-1 space-y-2 min-w-0">
-                    <div className="h-3 bg-surface-3/50 rounded w-2/3" />
-                    <div className="h-2.5 bg-surface-3/30 rounded w-1/2" />
+                    <div className="h-3 bg-surface-3/50 rounded-sm w-2/3" />
+                    <div className="h-2.5 bg-surface-3/30 rounded-sm w-1/2" />
                   </div>
                   <div className="w-8 h-8 bg-surface-3/30 rounded-lg flex-shrink-0" />
                 </div>
@@ -161,7 +161,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
                     <div className="truncate text-text font-semibold tracking-wide">{m.jugador_d || m.desafiante}</div>
                     <div className="truncate text-text-subtle/80">{m.jugador_a || m.aceptante}</div>
                   </div>
-                  <div className="text-right font-mono font-extrabold space-y-0.5 bg-background/50 px-2.5 py-1.5 rounded-xl min-w-[36px] shadow-sm border border-white/5">
+                  <div className="text-right font-mono font-extrabold space-y-0.5 bg-background/50 px-2.5 py-1.5 rounded-xl min-w-[36px] shadow-xs border border-white/5">
                     <div className="text-[#4dff91] leading-none drop-shadow-[0_0_4px_rgba(77,255,145,0.15)]">{m.games_d}</div>
                     <div className="text-text-muted leading-none mt-1">{m.games_a}</div>
                   </div>
@@ -183,9 +183,9 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
         {loading ? (
           /* Skeleton para la caja de avisos */
           <div className="glass-card rounded-2xl p-5 border border-surface-3/20 bg-surface-1/20 animate-pulse space-y-2.5">
-            <div className="h-3.5 bg-surface-3/50 rounded w-1/4" />
-            <div className="h-3 bg-surface-3/30 rounded w-3/4" />
-            <div className="h-2.5 bg-surface-3/20 rounded w-1/2" />
+            <div className="h-3.5 bg-surface-3/50 rounded-sm w-1/4" />
+            <div className="h-3 bg-surface-3/30 rounded-sm w-3/4" />
+            <div className="h-2.5 bg-surface-3/20 rounded-sm w-1/2" />
           </div>
         ) : avisosData && avisosData.length > 0 ? (
           <div className="space-y-3">

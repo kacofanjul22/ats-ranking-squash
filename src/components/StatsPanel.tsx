@@ -24,12 +24,12 @@ function StatRankList({ title, icon, items, renderValue, loading }: {
           /* Máscara fantasma interna */
           [...Array(5)].map((_, idx) => (
             <div key={idx} className="flex items-center gap-2.5 py-1.5 px-1.5 animate-pulse">
-              <div className="w-4 h-4 bg-surface-3/40 rounded flex-shrink-0" />
+              <div className="w-4 h-4 bg-surface-3/40 rounded-sm flex-shrink-0" />
               <div className="flex-1 space-y-1.5 min-w-0">
-                <div className="h-3 bg-surface-3/50 rounded w-2/3" />
-                <div className="h-2 bg-surface-3/20 rounded w-10" />
+                <div className="h-3 bg-surface-3/50 rounded-sm w-2/3" />
+                <div className="h-2 bg-surface-3/20 rounded-sm w-10" />
               </div>
-              <div className="w-10 h-4 bg-surface-3/30 rounded flex-shrink-0" />
+              <div className="w-10 h-4 bg-surface-3/30 rounded-sm flex-shrink-0" />
             </div>
           ))
         ) : items.length === 0 ? (
@@ -174,7 +174,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
-              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded w-3/4 animate-pulse" />)
+              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded-sm w-3/4 animate-pulse" />)
             ) : listasNuevas.escaladas.length === 0 ? <div className="text-text-muted text-center py-8">Ninguno</div> :
               listasNuevas.escaladas.map((p: any) => (
                 <div key={p.nombre} className="flex justify-between py-0.5 text-text-subtle">
@@ -194,7 +194,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
-              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded w-3/4 animate-pulse" />)
+              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded-sm w-3/4 animate-pulse" />)
             ) : listasNuevas.caidas.length === 0 ? <div className="text-text-muted text-center py-8">Ninguno</div> :
               listasNuevas.caidas.map((p: any) => (
                 <div key={p.nombre} className="flex justify-between py-0.5 text-text-subtle">
@@ -214,7 +214,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
-              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded w-3/4 animate-pulse" />)
+              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded-sm w-3/4 animate-pulse" />)
             ) : listasNuevas.rachas.length === 0 ? <div className="text-text-muted text-center py-8">No hay rachas activas</div> :
               listasNuevas.rachas.map((p: any) => (
                 <div key={p.nombre} className="flex justify-between py-0.5 text-text-subtle">
@@ -234,7 +234,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 text-xs">
             {loading ? (
-              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded w-3/4 animate-pulse" />)
+              [...Array(3)].map((_, i) => <div key={i} className="h-3 bg-surface-3/30 rounded-sm w-3/4 animate-pulse" />)
             ) : listasNuevas.perfectGames.length === 0 ? <div className="text-text-muted text-center py-8">Ninguno</div> :
               listasNuevas.perfectGames.map((p: any) => (
                 <div key={p.nombre} className="flex justify-between py-0.5 text-text-subtle">
@@ -259,7 +259,7 @@ export function StatsPanel({ data }: StatsPanelProps) {
                 onClick={() => setCatFilter(c.key)}
                 className={`px-3 py-1 rounded-full text-[0.65rem] font-bold tracking-wider border transition-all ${
                   catFilter === c.key
-                    ? 'bg-[rgba(232,82,26,0.12)] text-[#E8521A] border-[rgba(232,82,26,0.4)] shadow-sm'
+                    ? 'bg-[rgba(232,82,26,0.12)] text-[#E8521A] border-[rgba(232,82,26,0.4)] shadow-xs'
                     : 'bg-surface-2 text-text-muted border-surface-3 hover:border-surface-4 hover:text-text-subtle disabled:opacity-40'
                 }`}
               >
@@ -302,16 +302,16 @@ export function StatsPanel({ data }: StatsPanelProps) {
                 /* RENDERIZADO DE LÍNEAS FANTASMA INTEGRADO AL ESQUELETO DE LA TABLA NATIVA */
                 [...Array(5)].map((_, rIdx) => (
                   <tr key={rIdx} className="border-b border-surface-3/50 bg-surface-1/10 animate-pulse">
-                    <td className="px-3 py-3"><div className="w-5 h-5 bg-surface-3/40 rounded" /></td>
+                    <td className="px-3 py-3"><div className="w-5 h-5 bg-surface-3/40 rounded-sm" /></td>
                     <td className="px-3 py-3">
                       <div className="flex items-center gap-2.5">
                         <div className="w-6 h-6 rounded-full bg-surface-3/40 border border-white/5 flex-shrink-0" />
-                        <div className="w-24 h-3.5 bg-surface-3/40 rounded" />
+                        <div className="w-24 h-3.5 bg-surface-3/40 rounded-sm" />
                       </div>
                     </td>
                     {[...Array(8)].map((_, cIdx) => (
                       <td key={cIdx} className="px-3 py-3">
-                        <div className="w-8 h-3.5 bg-surface-3/30 rounded" />
+                        <div className="w-8 h-3.5 bg-surface-3/30 rounded-sm" />
                       </td>
                     ))}
                   </tr>

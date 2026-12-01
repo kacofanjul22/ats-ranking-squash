@@ -285,7 +285,7 @@ export function PlayerModal({ nombre, data, onClose }: PlayerModalProps) {
                         {myG}–{oppG}
                       </span>
                     )}
-                    <span className={`flex-shrink-0 px-2 py-0.5 rounded text-xs font-semibold ${
+                    <span className={`flex-shrink-0 px-2 py-0.5 rounded-sm text-xs font-semibold ${
                       gd === 0 && ga === 0
                         ? 'bg-surface-3 text-text-muted'
                         : hasScore

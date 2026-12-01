@@ -162,7 +162,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
       {/* REFERENCIAS DE VARIACIÓN */}
       <div className="flex gap-3 flex-wrap text-[0.65rem] text-text-muted items-center px-1">
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded bg-[rgba(232,82,26,0.12)] border border-[rgba(232,82,26,0.4)]" />
+          <span className="w-2 h-2 rounded-sm bg-[rgba(232,82,26,0.12)] border border-[rgba(232,82,26,0.4)]" />
           Top 8 cat.
         </span>
         <span className="flex items-center gap-1.5"><span className="text-[#4dff91] font-bold">▲</span> vs etapa ant.</span>
@@ -181,23 +181,23 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
             {[...Array(6)].map((_, idx) => (
               <div key={idx} className="w-full flex items-center gap-3 px-3 py-3 rounded-xl bg-surface-1/40 border border-surface-3/10 animate-pulse">
                 {/* Posición fantasma */}
-                <div className="w-8 h-5 bg-surface-3/40 rounded ml-auto flex-shrink-0" />
+                <div className="w-8 h-5 bg-surface-3/40 rounded-sm ml-auto flex-shrink-0" />
                 {/* Avatar circular fantasma */}
                 <div className="w-8 h-8 rounded-full bg-surface-3/40 border border-white/5 flex-shrink-0" />
                 {/* Nombre y Badge fantasma */}
                 <div className="flex-1 space-y-2 min-w-0">
-                  <div className="h-3.5 bg-surface-3/50 rounded w-1/2 min-w-[140px]" />
-                  <div className="h-2.5 bg-surface-3/20 rounded w-16" />
+                  <div className="h-3.5 bg-surface-3/50 rounded-sm w-1/2 min-w-[140px]" />
+                  <div className="h-2.5 bg-surface-3/20 rounded-sm w-16" />
                 </div>
                 {/* Bloques de variación ocultos en móvil fantasma */}
                 <div className="hidden sm:flex items-center gap-4 flex-shrink-0">
-                  <div className="w-8 h-3 bg-surface-3/30 rounded" />
-                  <div className="w-8 h-3 bg-surface-3/30 rounded" />
+                  <div className="w-8 h-3 bg-surface-3/30 rounded-sm" />
+                  <div className="w-8 h-3 bg-surface-3/30 rounded-sm" />
                 </div>
                 {/* Stats G/P a la derecha fantasma */}
                 <div className="space-y-1 text-right flex-shrink-0">
-                  <div className="h-3 bg-surface-3/40 rounded w-10 ml-auto" />
-                  <div className="h-2.5 bg-surface-3/30 rounded w-6 ml-auto" />
+                  <div className="h-3 bg-surface-3/40 rounded-sm w-10 ml-auto" />
+                  <div className="h-2.5 bg-surface-3/30 rounded-sm w-6 ml-auto" />
                 </div>
               </div>
             ))}
@@ -229,7 +229,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
             if (hasMulti && !isFirst) {
               const prev = prevMap[norm(p.nombre)];
               if (prev === undefined) {
-                varPrev = <span className="text-[0.6rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded">NEW</span>;
+                varPrev = <span className="text-[0.6rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded-sm">NEW</span>;
               } else {
                 const d = prev - currentPosNum;
                 if (d > 0)      varPrev = <span className="text-[#4dff91] font-bold text-xs">▲{d}</span>;
@@ -242,7 +242,7 @@ export function RankingPanel({ data, onPlayerClick, onFechaChange }: RankingPane
             if (hasMulti && curIdx > 0) {
               const first = firstMap[norm(p.nombre)];
               if (first === undefined) {
-                varInicio = <span className="text-[0.6rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded">NEW</span>;
+                varInicio = <span className="text-[0.6rem] font-bold text-[#4fc3f7] tracking-wider bg-[#4fc3f7]/10 px-1 rounded-sm">NEW</span>;
               } else {
                 const d = first - currentPosNum;
                 if (d > 0)      varInicio = <span className="text-[#E8521A] font-bold text-xs">△{d}</span>;

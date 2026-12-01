@@ -610,8 +610,8 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
             <div className="space-y-2">
               <label className="block text-[0.65rem] text-purple-400 font-bold uppercase tracking-wider">2. Rango de Fechas para la Etapa 1:</label>
               <div className="grid grid-cols-2 gap-2">
-                <div><span className="block text-[0.55rem] text-text-muted mb-0.5">Inicio:</span><input type="date" value={fecha1Inicio} onChange={e => setFecha1Inicio(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded p-1 text-xs text-center font-mono" /></div>
-                <div><span className="block text-[0.55rem] text-text-muted mb-0.5">Fin:</span><input type="date" value={fecha1Fin} onChange={e => setFecha1Fin(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded p-1 text-xs text-center font-mono" /></div>
+                <div><span className="block text-[0.55rem] text-text-muted mb-0.5">Inicio:</span><input type="date" value={fecha1Inicio} onChange={e => setFecha1Inicio(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded-sm p-1 text-xs text-center font-mono" /></div>
+                <div><span className="block text-[0.55rem] text-text-muted mb-0.5">Fin:</span><input type="date" value={fecha1Fin} onChange={e => setFecha1Fin(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded-sm p-1 text-xs text-center font-mono" /></div>
               </div>
             </div>
             <button type="button" onClick={handleEjecutarSorteoInicial} className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:opacity-95 text-white font-bold text-xs py-2.5 rounded-lg shadow-lg transition-all transform hover:scale-[1.01]">Mezclar por Doble Bombo (A-B / C-D) y Lanzar</button>
@@ -664,8 +664,8 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
             <div><label className="block text-[0.65rem] text-text-muted mb-0.5">¿Qué fecha cerrás?</label><select value={fechaACerrar} onChange={e => setFechaACerrar(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded-md px-2 py-1 text-xs outline-none"><option value="">-- Seleccionar --</option>{fechasData.map((f: any) => <option key={f.id} value={f.nombre}>{f.nombre}</option>)}</select></div>
             <div><label className="block text-[0.65rem] text-text-muted mb-0.5">Próxima Fecha:</label><input type="text" value={nombreProximaFecha} onChange={e => setNombreProximaFecha(e.target.value)} placeholder="Ej: Fecha 7" className="w-full bg-surface-2 text-text border border-surface-3 rounded-md px-2 py-1 text-xs font-mono" /></div>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-[0.58rem] text-yellow-500 font-bold mb-0.5">📅 Inicio:</label><input type="date" value={fechaInicioNueva} onChange={e => setFechaInicioNueva(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded p-1 text-[0.7rem] font-mono text-center" /></div>
-              <div><label className="block text-[0.58rem] text-yellow-500 font-bold mb-0.5">📅 Fin:</label><input type="date" value={fechaFinNueva} onChange={e => setFechaFinNueva(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded p-1 text-[0.7rem] font-mono text-center" /></div>
+              <div><label className="block text-[0.58rem] text-yellow-500 font-bold mb-0.5">📅 Inicio:</label><input type="date" value={fechaInicioNueva} onChange={e => setFechaInicioNueva(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded-sm p-1 text-[0.7rem] font-mono text-center" /></div>
+              <div><label className="block text-[0.58rem] text-yellow-500 font-bold mb-0.5">📅 Fin:</label><input type="date" value={fechaFinNueva} onChange={e => setFechaFinNueva(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded-sm p-1 text-[0.7rem] font-mono text-center" /></div>
             </div>
             <div><label className="block text-[0.65rem] text-text-muted mb-0.5">Modalidad:</label><select value={modalidad} onChange={e => setModalidad(e.target.value)} className="w-full bg-surface-2 text-text border border-surface-3 rounded-md px-2 py-1 text-xs outline-none"><option value="Escalera">Escalera Global</option><option value="Categorias">Por Categorías</option></select></div>
             <button onClick={handleProcesarCierre} disabled={loading || !fechaACerrar || !nombreProximaFecha || !fechaInicioNueva || !fechaFinNueva} className="w-full bg-surface-3 border border-surface-4 text-text py-1.5 rounded-md text-xs font-bold hover:bg-surface-4 transition-all">Congelar Historial</button>
@@ -684,17 +684,17 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
               <div key={p.id} className="flex items-center justify-between bg-background/50 p-2.5 rounded-lg border border-surface-3/60 flex-wrap gap-2 text-xs">
                 {idPartidoEditandoCruce === p.id ? (
                   <div className="flex items-center gap-2 flex-1 flex-wrap">
-                    <select value={editDesafianteId} onChange={e => setEditDesafianteId(e.target.value)} className="bg-surface-2 text-text text-xs p-1 rounded border border-surface-4 outline-none max-w-[200px]">{jugadoresAlfabetico.map(j => <option key={j.id} value={j.id}>{j.nombre} ({j.categoria})</option>)}</select>
+                    <select value={editDesafianteId} onChange={e => setEditDesafianteId(e.target.value)} className="bg-surface-2 text-text text-xs p-1 rounded-sm border border-surface-4 outline-none max-w-[200px]">{jugadoresAlfabetico.map(j => <option key={j.id} value={j.id}>{j.nombre} ({j.categoria})</option>)}</select>
                     <span className="text-text-muted font-bold font-mono">VS</span>
-                    <select value={editAceptanteId} onChange={e => setEditAceptanteId(e.target.value)} className="bg-surface-2 text-text text-xs p-1 rounded border border-surface-4 outline-none max-w-[200px]">{jugadoresAlfabetico.map(j => <option key={j.id} value={j.id}>{j.nombre} ({j.categoria})</option>)}</select>
-                    <button type="button" onClick={() => handleGuardarCruceManual(p.id)} className="p-1 bg-green-600 text-white rounded text-[0.7rem] font-bold px-2 transition-all">Confirmar</button>
-                    <button type="button" onClick={() => setIdPartidoEditandoCruce(null)} className="p-1 bg-surface-4 text-text rounded text-[0.7rem] px-2"><X size={12}/></button>
+                    <select value={editAceptanteId} onChange={e => setEditAceptanteId(e.target.value)} className="bg-surface-2 text-text text-xs p-1 rounded-sm border border-surface-4 outline-none max-w-[200px]">{jugadoresAlfabetico.map(j => <option key={j.id} value={j.id}>{j.nombre} ({j.categoria})</option>)}</select>
+                    <button type="button" onClick={() => handleGuardarCruceManual(p.id)} className="p-1 bg-green-600 text-white rounded-sm text-[0.7rem] font-bold px-2 transition-all">Confirmar</button>
+                    <button type="button" onClick={() => setIdPartidoEditandoCruce(null)} className="p-1 bg-surface-4 text-text rounded-sm text-[0.7rem] px-2"><X size={12}/></button>
                   </div>
                 ) : (
                   <>
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-text">{p.jugador_d}</span> <span className="text-text-muted font-mono">vs</span> <span className="font-semibold text-text">{p.jugador_a}</span>
-                      {p.games_d !== null && <span className="bg-green-500/10 text-green-400 text-[0.65rem] px-1.5 py-0.5 rounded border border-green-500/20 font-mono">{p.games_d}-{p.games_a}</span>}
+                      {p.games_d !== null && <span className="bg-green-500/10 text-green-400 text-[0.65rem] px-1.5 py-0.5 rounded-sm border border-green-500/20 font-mono">{p.games_d}-{p.games_a}</span>}
                     </div>
                     <div className="flex items-center gap-1 ml-auto">
                       <button type="button" disabled={p.games_d !== null} onClick={() => activarEdicionCruce(p)} className="text-text-muted hover:text-[#f5a623] p-1 flex items-center gap-1 disabled:opacity-20 transition-all"><Edit2 size={11} /> <span className="text-[0.65rem]">Editar</span></button>
@@ -724,8 +724,8 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
                   <div className="w-5 h-4 bg-surface-3/40 rounded-md" />
                   <div className="w-6 h-6 rounded-full bg-surface-3/40 border border-white/5" />
                   <div className="space-y-1.5 flex-1">
-                    <div className="h-3 bg-surface-3/50 rounded w-1/3 min-w-[120px]" />
-                    <div className="h-2.5 bg-surface-3/30 rounded w-12" />
+                    <div className="h-3 bg-surface-3/50 rounded-sm w-1/3 min-w-[120px]" />
+                    <div className="h-2.5 bg-surface-3/30 rounded-sm w-12" />
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -745,11 +745,11 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
                   {j.foto_url && idJugadorEditando !== j.id && (<img src={j.foto_url} alt={j.nombre} className="w-6 h-6 rounded-full object-cover border border-white/10" onError={(e)=>{(e.target as HTMLElement).style.display='none'}} />)}
                   {idJugadorEditando === j.id ? (
                     <div className="flex items-center gap-2 flex-wrap flex-1 bg-surface-2 p-1.5 rounded-lg border border-surface-4 animate-in fade-in duration-200">
-                      <input type="text" value={editNombre} onChange={e => setEditNombre(e.target.value)} className="bg-background text-text text-xs px-2 py-0.5 rounded border border-surface-3 min-w-[140px]" />
-                      <select value={editCategoria} onChange={e => setEditCategoria(e.target.value)} className="bg-background text-text text-xs px-2 py-0.5 rounded border border-surface-3"><option value="A">CAT A</option><option value="B">CAT B</option><option value="C">CAT C</option><option value="D">CAT D</option></select>
-                      <div className="flex items-center gap-1 bg-background px-2 py-0.5 rounded border border-surface-3"><span className="text-[0.6rem] text-text-muted uppercase">Foto:</span><input type="file" accept="image/*" onChange={e => setEditFotoFile(e.target.files?.[0] || null)} className="text-[0.65rem] text-text max-w-[130px]" /></div>
-                      <button type="button" onClick={() => handleGuardarEdicionBase(j.id)} className="p-1 bg-green-600 text-white rounded transition-all"><CheckCircle size={12} /></button>
-                      <button type="button" onClick={() => setIdJugadorEditando(null)} className="p-1 bg-surface-4 text-text rounded"><X size={12} /></button>
+                      <input type="text" value={editNombre} onChange={e => setEditNombre(e.target.value)} className="bg-background text-text text-xs px-2 py-0.5 rounded-sm border border-surface-3 min-w-[140px]" />
+                      <select value={editCategoria} onChange={e => setEditCategoria(e.target.value)} className="bg-background text-text text-xs px-2 py-0.5 rounded-sm border border-surface-3"><option value="A">CAT A</option><option value="B">CAT B</option><option value="C">CAT C</option><option value="D">CAT D</option></select>
+                      <div className="flex items-center gap-1 bg-background px-2 py-0.5 rounded-sm border border-surface-3"><span className="text-[0.6rem] text-text-muted uppercase">Foto:</span><input type="file" accept="image/*" onChange={e => setEditFotoFile(e.target.files?.[0] || null)} className="text-[0.65rem] text-text max-w-[130px]" /></div>
+                      <button type="button" onClick={() => handleGuardarEdicionBase(j.id)} className="p-1 bg-green-600 text-white rounded-sm transition-all"><CheckCircle size={12} /></button>
+                      <button type="button" onClick={() => setIdJugadorEditando(null)} className="p-1 bg-surface-4 text-text rounded-sm"><X size={12} /></button>
                     </div>
                   ) : (
                     <div className="flex items-center gap-3">
@@ -759,9 +759,9 @@ export function AdminPanel({ data, onRefresh }: AdminPanelProps) {
                   )}
                 </div>
                 <div className="flex items-center gap-1">
-                  <button type="button" disabled={idx === 0 || loading || idJugadorEditando !== null} onClick={() => moverJugadorLocal(idx, 'subir')} className="w-6 h-6 bg-surface-2 border border-surface-3 rounded flex items-center justify-center text-text-muted hover:text-text disabled:opacity-10 transition-all"><ArrowUp size={10} /></button>
-                  <button type="button" disabled={idx === jugadoresLive.length - 1 || loading || idJugadorEditando !== null} onClick={() => moverJugadorLocal(idx, 'bajar')} className="w-6 h-6 bg-surface-2 border border-surface-3 rounded flex items-center justify-center text-text-muted hover:text-text disabled:opacity-10 transition-all"><ArrowDown size={10} /></button>
-                  <button type="button" disabled={loading || idJugadorEditando !== null} onClick={() => handleBajaJugador(j.id, j.nombre)} className="w-6 h-6 bg-red-950/20 border border-red-900/30 rounded flex items-center justify-center text-red-400 hover:bg-red-900/50 transition-all"><Trash2 size={10} /></button>
+                  <button type="button" disabled={idx === 0 || loading || idJugadorEditando !== null} onClick={() => moverJugadorLocal(idx, 'subir')} className="w-6 h-6 bg-surface-2 border border-surface-3 rounded-sm flex items-center justify-center text-text-muted hover:text-text disabled:opacity-10 transition-all"><ArrowUp size={10} /></button>
+                  <button type="button" disabled={idx === jugadoresLive.length - 1 || loading || idJugadorEditando !== null} onClick={() => moverJugadorLocal(idx, 'bajar')} className="w-6 h-6 bg-surface-2 border border-surface-3 rounded-sm flex items-center justify-center text-text-muted hover:text-text disabled:opacity-10 transition-all"><ArrowDown size={10} /></button>
+                  <button type="button" disabled={loading || idJugadorEditando !== null} onClick={() => handleBajaJugador(j.id, j.nombre)} className="w-6 h-6 bg-red-950/20 border border-red-900/30 rounded-sm flex items-center justify-center text-red-400 hover:bg-red-900/50 transition-all"><Trash2 size={10} /></button>
                 </div>
               </div>
             ))}
