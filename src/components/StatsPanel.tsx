@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { ChevronUp, ChevronDown, Trophy, Percent, Flame, TrendingUp, TrendingDown, Swords, Shield, HeartPulse, Activity } from 'lucide-react';
+import { ChevronUp, ChevronDown, Trophy, Percent, Flame, TrendingUp, TrendingDown, Swords, Shield, HeartPulse, Activity, Zap, PlusCircle, MinusCircle } from 'lucide-react';
 import { PlayerAvatar } from './PlayerAvatar';
 import { norm, computeFullStats } from '../lib/data';
 import type { PlayerFullStats } from '../types';
@@ -125,6 +125,9 @@ export function StatsPanel({ data }: StatsPanelProps) {
       desafios: [...conPartidos].filter(p => p.desafiosG > 0).sort((a, b) => b.desafiosG - a.desafiosG || (b.desafiosG / b.desafiosT) - (a.desafiosG / a.desafiosT)),
       defensas: [...conPartidos].filter(p => p.defensasG > 0).sort((a, b) => b.defensasG - a.defensasG || (b.defensasG / b.defensasT) - (a.defensasG / a.defensasT)),
       ajustados: [...conPartidos].filter(p => p.ganados32 > 0).sort((a, b) => b.ganados32 - a.ganados32),
+      palizas: [...conPartidos].filter(p => p.ganados30 > 0).sort((a, b) => b.ganados30 - a.ganados30 || b.wins - a.wins),
+      mejorDif: top([...conPartidos].filter(p => p.dif > 0).sort((a, b) => b.dif - a.dif), 5),
+      peorDif: top([...conPartidos].filter(p => p.dif < 0).sort((a, b) => a.dif - b.dif), 5),
       jugados: [...conPartidos].sort((a, b) => b.pj - a.pj || b.wins - a.wins),
     };
   }, [allStats]);
@@ -196,8 +199,14 @@ export function StatsPanel({ data }: StatsPanelProps) {
           items={listas.defensas} loading={loading} renderValue={p => `${p.defensasG}/${p.defensasT}`} />
         <MiniList title="Mayor caída" subtitle="Puestos perdidos desde su primera fecha" icon={<TrendingDown size={15} />} color="#ff5c5c"
           items={listas.caidas} loading={loading} renderValue={p => `▼${Math.abs(p.subida || 0)}`} />
+        <MiniList title="Ganados 3-0" subtitle="Victorias sin ceder un game" icon={<Zap size={15} />} color="#4dff91"
+          items={listas.palizas} loading={loading} renderValue={p => `${p.ganados30}`} />
         <MiniList title="Ganados 3-2" subtitle="Partidos definidos en el quinto game" icon={<HeartPulse size={15} />} color="#f5a623"
           items={listas.ajustados} loading={loading} renderValue={p => `${p.ganados32}`} />
+        <MiniList title="Mejor diferencia" subtitle="Top 5 · games a favor menos en contra" icon={<PlusCircle size={15} />} color="#E8521A"
+          items={listas.mejorDif} loading={loading} renderValue={p => `+${p.dif}`} />
+        <MiniList title="Peor diferencia" subtitle="Top 5 · games a favor menos en contra" icon={<MinusCircle size={15} />} color="#ff5c5c"
+          items={listas.peorDif} loading={loading} renderValue={p => `${p.dif}`} />
         <MiniList title="Más partidos jugados" subtitle="Sin contar los no jugados (0-0)" icon={<Activity size={15} />} color="#81c784"
           items={listas.jugados} loading={loading} renderValue={p => `${p.pj} PJ`} />
       </div>

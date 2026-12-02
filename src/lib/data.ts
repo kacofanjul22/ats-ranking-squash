@@ -278,7 +278,7 @@ export function computeFullStats(
     const dif    = gf - gc;
     const difPP  = total > 0 ? Math.round(((gf - gc) / total) * 10) / 10 : 0;
 
-    let pj = 0, desafiosG = 0, desafiosT = 0, defensasG = 0, defensasT = 0, ganados32 = 0;
+    let pj = 0, desafiosG = 0, desafiosT = 0, defensasG = 0, defensasT = 0, ganados32 = 0, ganados30 = 0;
     let rachaMax = 0, rachaWin = 0, rachaActual = 0;
     for (const m of partidos) {
       const esD = norm(m.desafiante) === yo;
@@ -296,6 +296,7 @@ export function computeFullStats(
       const gane = esD ? gd > ga : ga > gd;
       if (esD) { desafiosT++; if (gane) desafiosG++; } else { defensasT++; if (gane) defensasG++; }
       if (gane && Math.min(gd, ga) === 2) ganados32++;
+      if (gane && Math.min(gd, ga) === 0) ganados30++;
       rachaWin = gane ? rachaWin + 1 : 0;
       rachaMax = Math.max(rachaMax, rachaWin);
       rachaActual = gane ? (rachaActual > 0 ? rachaActual + 1 : 1) : (rachaActual < 0 ? rachaActual - 1 : -1);
@@ -312,7 +313,7 @@ export function computeFullStats(
       cat: p.categoria,
       posActual,
       wins, losses, total, pct, gf, gc, dif, difPP, subida, rachaActual,
-      rachaMax, pj, desafiosG, desafiosT, defensasG, defensasT, ganados32, mejorPos,
+      rachaMax, pj, desafiosG, desafiosT, defensasG, defensasT, ganados32, ganados30, mejorPos,
     };
   });
 }

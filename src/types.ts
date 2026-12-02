@@ -78,6 +78,7 @@ export interface PlayerFullStats {
   defensasG: number;           // ganados como aceptante (puesto sostenido)
   defensasT: number;
   ganados32: number;           // victorias 3-2
+  ganados30: number;           // victorias 3-0 (sin ceder games)
   mejorPos: number | null;     // mejor posición alcanzada en la temporada
 }
 
