@@ -187,7 +187,7 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
             </div>
             <p className="text-[0.68rem] text-text-muted mt-4 leading-relaxed">
               Los cabezas de serie (#1 y #2 del bombo) van en mitades opuestas y solo pueden cruzarse en la final.
-              Una vez sorteados los cuartos, el cuadro queda fijo hasta la final. Todos los partidos al mejor de 5 games.
+              Los cruces avanzan en orden: el ganador de cada partido pasa al mismo cruce de la ronda siguiente, y QF1-QF2 / QF3-QF4 definen las semis. Todos los partidos al mejor de 5 games.
             </p>
           </div>
 
@@ -201,8 +201,8 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {jugadores.slice(0, cfg.clasifican).map(j => {
                   const etapa = j.posBombo <= 4 ? 'Directo a cuartos'
-                    : cfg.clasifican === 16 && j.posBombo <= 8 ? '2ª ronda previa'
-                    : cfg.clasifican === 16 ? '1ª ronda previa' : 'Fase previa';
+                    : cfg.clasifican === 16 && j.posBombo <= 8 ? 'Octavos'
+                    : cfg.clasifican === 16 ? '16avos' : 'Octavos';
                   return (
                     <div key={j.nombre} className="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-2/40 border border-surface-3/30">
                       <span className="w-6 text-right font-mono text-[0.72rem] text-text-muted">{j.posBombo}°</span>

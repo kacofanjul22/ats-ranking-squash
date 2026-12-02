@@ -16,7 +16,7 @@ type Modo = 'guardar' | 'wo1' | 'wo2' | 'limpiarResultado' | 'vaciar';
 const inputCls = 'w-full bg-surface-2 text-text border border-surface-3 rounded-md px-2 py-1.5 text-xs outline-none focus:border-[#E8521A]/60';
 
 const NOMBRE_RONDA: Record<Ronda, string> = {
-  ronda1: 'la fase previa', ronda2: 'la 2ª ronda previa', cuartos: 'cuartos de final', semis: 'semifinales', final: 'la final',
+  ronda1: 'octavos de final', ronda2: 'octavos de final', cuartos: 'cuartos de final', semis: 'semifinales', final: 'la final',
 };
 
 // ── Editor de un partido ─────────────────────────────────────────────────────

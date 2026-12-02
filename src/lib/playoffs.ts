@@ -43,19 +43,19 @@ export interface BomboConfig {
 // ─── Configuración oficial (mensaje de la organización) ───────────────────────
 
 const CUADRO_FINAL: RondaConfig[] = [
-  { ronda: 'cuartos', label: 'Cuartos de final', partidos: 4, detalle: '1° al 4° + ganadores de la previa' },
-  { ronda: 'semis',   label: 'Semifinales',      partidos: 2, detalle: 'Cuadro fijo desde cuartos' },
+  { ronda: 'cuartos', label: 'Cuartos de final', partidos: 4, detalle: '1° al 4° vs ganadores de octavos, en orden' },
+  { ronda: 'semis',   label: 'Semifinales',      partidos: 2, detalle: 'QF1-QF2 y QF3-QF4' },
   { ronda: 'final',   label: 'Final',            partidos: 1, detalle: 'Gran final del bombo' },
 ];
 
 const FORMATO_12: RondaConfig[] = [
-  { ronda: 'ronda1', label: 'Fase previa', partidos: 4, detalle: 'Puestos 5° al 12° · sorteo libre' },
+  { ronda: 'ronda1', label: 'Octavos de final', partidos: 4, detalle: 'Puestos 5° al 12° · cada ganador pasa al mismo cruce de cuartos' },
   ...CUADRO_FINAL,
 ];
 
 const FORMATO_16: RondaConfig[] = [
-  { ronda: 'ronda1', label: '1ª ronda previa', partidos: 4, detalle: 'Puestos 9° al 16° · sorteo libre' },
-  { ronda: 'ronda2', label: '2ª ronda previa', partidos: 4, detalle: 'Puestos 5° al 8° vs ganadores 1ª ronda' },
+  { ronda: 'ronda1', label: '16avos de final',  partidos: 4, detalle: 'Puestos 9° al 16° · cada ganador pasa al mismo cruce de octavos' },
+  { ronda: 'ronda2', label: 'Octavos de final', partidos: 4, detalle: 'Puestos 5° al 8° vs ganadores de 16avos · cada ganador pasa al mismo cruce de cuartos' },
   ...CUADRO_FINAL,
 ];
 
@@ -113,13 +113,13 @@ export function feederSlot(bombo: Bombo, ronda: Ronda, orden: number, lado: 1 | 
 /** Última palabra del nombre ("JUAN PABLO MORAN" → "MORAN") para que el texto entre en la tarjeta. */
 const apellido = (n: string) => n.trim().split(/\s+/).pop() || n;
 
-/** Texto para un lugar vacío: "Ganador MORAN / BELMONT" o, si ese cruce no está cargado, "Ganador Fase previa 1". */
+/** Texto para un lugar vacío: "Ganador MORAN / BELMONT" o, si ese cruce no está cargado, "Ganador Octavos 1". */
 export function placeholderDe(matches: PlayoffMatch[], bombo: Bombo, ronda: Ronda, orden: number, lado: 1 | 2): string {
   const f = feederSlot(bombo, ronda, orden, lado);
   if (!f) return 'A definir';
   const origen = slot(matches, bombo, f.ronda, f.orden);
   if (origen.jugador1 && origen.jugador2) return `Ganador ${apellido(origen.jugador1)} / ${apellido(origen.jugador2)}`;
-  const etiqueta = { ronda1: tieneRonda2(bombo) ? '1ª previa ' : 'Previa ', ronda2: '2ª previa ', cuartos: 'QF', semis: 'SF', final: 'Final ' }[f.ronda];
+  const etiqueta = { ronda1: tieneRonda2(bombo) ? '16avos ' : 'Octavos ', ronda2: 'Octavos ', cuartos: 'QF', semis: 'SF', final: 'Final ' }[f.ronda];
   return `Ganador ${etiqueta}${f.orden}`;
 }
 
