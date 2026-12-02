@@ -86,7 +86,7 @@ export function HomePanel({ data, onTabChange }: HomePanelProps) {
           </div>
           <div>
             <div className="font-bold text-sm text-text transition-colors group-hover:text-text">Estadísticas Pro</div>
-            <div className="text-[0.72rem] text-text-muted mt-0.5">Top 10, invictos y rachas</div>
+            <div className="text-[0.72rem] text-text-muted mt-0.5">Top 10, rachas, desafíos y defensas</div>
           </div>
         </button>
       </div>

@@ -69,8 +69,16 @@ export interface PlayerFullStats {
   gc: number;
   dif: number;
   difPP: number;
-  subida: number | null;
-  rachaActual: number;
+  subida: number | null;       // puestos ganados desde su primera fecha (+ sube, − baja)
+  rachaActual: number;         // + victorias seguidas / − derrotas seguidas al cierre
+  rachaMax: number;            // racha de victorias más larga de la temporada
+  pj: number;                  // partidos efectivamente jugados (sin contar los 0-0)
+  desafiosG: number;           // ganados como desafiante (subidas)
+  desafiosT: number;
+  defensasG: number;           // ganados como aceptante (puesto sostenido)
+  defensasT: number;
+  ganados32: number;           // victorias 3-2
+  mejorPos: number | null;     // mejor posición alcanzada en la temporada
 }
 
 // ─── App state ────────────────────────────────────────────────────────────────

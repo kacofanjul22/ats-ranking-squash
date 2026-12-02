@@ -238,18 +238,35 @@ export function buildPosMap(players: import('../types').Player[] | null | undefi
 
 // ─── Compute full stats per player ───────────────────────────────────────────
 
+/**
+ * Estadísticas de temporada por jugador.
+ * - Los partidos se recorren en orden cronológico (orden de las fechas), no en el que llegan de la base.
+ * - Un 0-0 es un partido no jugado: cuenta como derrota para ambos (reglamento), pero no suma a PJ ni corta/arma rachas de victorias.
+ * - La variación (subida) se mide desde la primera fecha en la que aparece el jugador, así cuentan también los que se sumaron después.
+ */
 export function computeFullStats(
   players: import('../types').Player[],
-  firstPlayers: import('../types').Player[],
   playerStats: PlayerStatsMap,
   resultadosData: Resultado[],
+  fechaKeys: string[],
+  rankingByFecha: Record<string, import('../types').Player[]>,
 ): import('../types').PlayerFullStats[] {
-  const firstMap = buildPosMap(firstPlayers);
-  const posMap: Record<string, number> = {};
-  players.forEach(p => { if (p.nombre) posMap[norm(p.nombre)] = p.posNum; });
+  const ordenFecha = (f: string) => { const i = fechaKeys.indexOf(f); return i < 0 ? fechaKeys.length : i; };
+  const partidos = resultadosData
+    .map((m, i) => ({ m, i }))
+    .sort((a, b) => ordenFecha(a.m.fecha) - ordenFecha(b.m.fecha) || a.i - b.i)
+    .map(x => x.m);
+
+  // Posición de cada jugador en cada fecha cerrada, en orden
+  const historial: Record<string, number[]> = {};
+  fechaKeys.forEach(f => (rankingByFecha[f] || []).forEach(p => {
+    const pos = Number(p.posNum ?? (p as any).posicion);
+    if (p.nombre && pos > 0 && pos < 999) (historial[norm(p.nombre)] ||= []).push(pos);
+  }));
 
   return players.map(p => {
-    const key = Object.keys(playerStats).find(k => norm(k) === norm(p.nombre));
+    const yo = norm(p.nombre);
+    const key = Object.keys(playerStats).find(k => norm(k) === yo);
     const st = key ? playerStats[key] : null;
 
     const wins   = st?.wins   ?? 0;
@@ -261,40 +278,41 @@ export function computeFullStats(
     const dif    = gf - gc;
     const difPP  = total > 0 ? Math.round(((gf - gc) / total) * 10) / 10 : 0;
 
-    const fp = firstMap[norm(p.nombre)];
-    const subida = fp !== undefined ? fp - p.posNum : null;
+    let pj = 0, desafiosG = 0, desafiosT = 0, defensasG = 0, defensasT = 0, ganados32 = 0;
+    let rachaMax = 0, rachaWin = 0, rachaActual = 0;
+    for (const m of partidos) {
+      const esD = norm(m.desafiante) === yo;
+      const esA = norm(m.aceptante) === yo;
+      if (!esD && !esA) continue;
+      const gd = m.games_d !== null ? Number(m.games_d) : NaN;
+      const ga = m.games_a !== null ? Number(m.games_a) : NaN;
+      if (isNaN(gd) || isNaN(ga)) continue;
+      if (gd === 0 && ga === 0) {            // no jugado: derrota de ambos
+        rachaWin = 0;
+        rachaActual = rachaActual < 0 ? rachaActual - 1 : -1;
+        continue;
+      }
+      pj++;
+      const gane = esD ? gd > ga : ga > gd;
+      if (esD) { desafiosT++; if (gane) desafiosG++; } else { defensasT++; if (gane) defensasG++; }
+      if (gane && Math.min(gd, ga) === 2) ganados32++;
+      rachaWin = gane ? rachaWin + 1 : 0;
+      rachaMax = Math.max(rachaMax, rachaWin);
+      rachaActual = gane ? (rachaActual > 0 ? rachaActual + 1 : 1) : (rachaActual < 0 ? rachaActual - 1 : -1);
+    }
 
-    // Compute current streak from resultados
-    const myNorm = norm(p.nombre);
-    const myMatches = resultadosData.filter(m => {
-      const dNorm = norm(m.desafiante);
-      const aNorm = norm(m.aceptante);
-      return dNorm === myNorm || aNorm === myNorm;
-    });
-let rachaActual = 0;
-for (let i = myMatches.length - 1; i >= 0; i--) {
-  const m = myMatches[i];
-  const gd = m.games_d !== null ? parseInt(m.games_d) : NaN;
-  const ga = m.games_a !== null ? parseInt(m.games_a) : NaN;
-  if (isNaN(gd) || isNaN(ga) || (gd === 0 && ga === 0)) break;
-  const isD = norm(m.desafiante) === myNorm ||
-    norm(m.desafiante).includes(myNorm) ||
-    myNorm.includes(norm(m.desafiante));
-  const won = isD ? gd > ga : ga > gd;
-  if (rachaActual === 0) {
-    rachaActual = won ? 1 : -1;
-  } else if ((rachaActual > 0 && won) || (rachaActual < 0 && !won)) {
-    rachaActual += won ? 1 : -1;
-  } else {
-    break;
-  }
-}
+    const hist = historial[yo] || [];
+    const posActual = p.posNum || null;
+    const subida = hist.length && posActual ? hist[0] - posActual : null;
+    const todas = posActual ? [...hist, posActual] : hist;
+    const mejorPos = todas.length ? Math.min(...todas) : null;
 
     return {
       nombre: p.nombre,
       cat: p.categoria,
-      posActual: p.posNum || null,
+      posActual,
       wins, losses, total, pct, gf, gc, dif, difPP, subida, rachaActual,
+      rachaMax, pj, desafiosG, desafiosT, defensasG, defensasT, ganados32, mejorPos,
     };
   });
 }
