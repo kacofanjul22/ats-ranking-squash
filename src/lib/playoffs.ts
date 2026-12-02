@@ -31,7 +31,6 @@ export interface RondaConfig {
   label: string;
   partidos: number;
   detalle: string;
-  cuando: string;
 }
 
 export interface BomboConfig {
@@ -43,22 +42,20 @@ export interface BomboConfig {
 
 // ─── Configuración oficial (mensaje de la organización) ───────────────────────
 
-const PREVIAS_CUANDO = 'Del 01/12 al 08/12 · reserva 09/12';
-
 const CUADRO_FINAL: RondaConfig[] = [
-  { ronda: 'cuartos', label: 'Cuartos de final', partidos: 4, detalle: '1° al 4° + ganadores de la previa', cuando: 'Jue 10/12 · Único Sport' },
-  { ronda: 'semis',   label: 'Semifinales',      partidos: 2, detalle: 'Cuadro fijo desde cuartos',          cuando: 'Vie 11/12 · Único Sport' },
-  { ronda: 'final',   label: 'Final',            partidos: 1, detalle: 'Gran final del bombo',               cuando: 'Sáb 12/12 · Épico Sport' },
+  { ronda: 'cuartos', label: 'Cuartos de final', partidos: 4, detalle: '1° al 4° + ganadores de la previa' },
+  { ronda: 'semis',   label: 'Semifinales',      partidos: 2, detalle: 'Cuadro fijo desde cuartos' },
+  { ronda: 'final',   label: 'Final',            partidos: 1, detalle: 'Gran final del bombo' },
 ];
 
 const FORMATO_12: RondaConfig[] = [
-  { ronda: 'ronda1', label: 'Fase previa', partidos: 4, detalle: 'Puestos 5° al 12° · sorteo libre', cuando: PREVIAS_CUANDO },
+  { ronda: 'ronda1', label: 'Fase previa', partidos: 4, detalle: 'Puestos 5° al 12° · sorteo libre' },
   ...CUADRO_FINAL,
 ];
 
 const FORMATO_16: RondaConfig[] = [
-  { ronda: 'ronda1', label: '1ª ronda previa', partidos: 4, detalle: 'Puestos 9° al 16° · sorteo libre', cuando: PREVIAS_CUANDO },
-  { ronda: 'ronda2', label: '2ª ronda previa', partidos: 4, detalle: 'Puestos 5° al 8° vs ganadores 1ª ronda', cuando: PREVIAS_CUANDO },
+  { ronda: 'ronda1', label: '1ª ronda previa', partidos: 4, detalle: 'Puestos 9° al 16° · sorteo libre' },
+  { ronda: 'ronda2', label: '2ª ronda previa', partidos: 4, detalle: 'Puestos 5° al 8° vs ganadores 1ª ronda' },
   ...CUADRO_FINAL,
 ];
 
@@ -126,14 +123,6 @@ export function placeholderDe(matches: PlayoffMatch[], bombo: Bombo, ronda: Rond
   return `Ganador ${etiqueta}${f.orden}`;
 }
 
-/** DD/MM/AAAA con día de la semana abreviado. */
-export function formatDia(iso: string | null): string {
-  if (!iso) return '';
-  const [y, m, d] = iso.split('-');
-  const dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-  const dow = new Date(`${iso}T12:00:00`).getDay();
-  return `${dias[dow]} ${d}/${m}/${y}`;
-}
 
 export interface JugadorBombo {
   nombre: string;

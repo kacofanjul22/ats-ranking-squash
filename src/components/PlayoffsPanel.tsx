@@ -61,7 +61,6 @@ function RondaHeader({ r }: { r: RondaConfig }) {
   return (
     <div className="mb-2">
       <div className="font-display text-lg tracking-wide text-text uppercase leading-none">{r.label}</div>
-      <div className="text-[0.68rem] font-mono text-text-muted mt-1">{r.cuando}</div>
     </div>
   );
 }
