@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Trophy, CalendarDays, Crown, Users } from 'lucide-react';
+import { Trophy, Crown, Users } from 'lucide-react';
 import { norm } from '../lib/data';
 import {
-  BOMBOS, getBombo, slot, formatDia, jugadoresDelBombo, usePlayoffs,
-  type Bombo, type PlayoffMatch, type RondaConfig,
+  BOMBOS, getBombo, slot, placeholderDe, jugadoresDelBombo, usePlayoffs,
+  type Bombo, type PlayoffMatch, type RondaConfig, type Ronda,
 } from '../lib/playoffs';
 
 interface PlayoffsPanelProps {
@@ -48,15 +48,9 @@ function MatchCard({ m, placeholder1, placeholder2, highlight }: {
       {fila(m.jugador1, m.seed1, m.games1, placeholder1)}
       <div className="h-px bg-surface-3" />
       {fila(m.jugador2, m.seed2, m.games2, placeholder2)}
-      {(m.dia || m.hora || m.sede || esWO) && (
-        <div className="flex items-center gap-2 px-3 py-1.5 border-t border-surface-3 bg-background/40 text-[0.68rem] font-mono text-text-muted">
-          {esWO && <span className="text-[#f5a623] font-bold">W.O.</span>}
-          {(m.dia || m.hora) && (
-            <span className="flex items-center gap-1">
-              <CalendarDays size={10} /> {formatDia(m.dia)} {m.hora && `· ${m.hora}`}
-            </span>
-          )}
-          {m.sede && <span className="ml-auto truncate">{m.sede}</span>}
+      {esWO && (
+        <div className="px-3 py-1.5 border-t border-surface-3 bg-background/40 text-[0.68rem] font-mono font-bold text-[#f5a623]">
+          W.O.
         </div>
       )}
     </div>
@@ -88,13 +82,7 @@ export function PlayoffsPanel({ data }: PlayoffsPanelProps) {
   const final = slot(matches, bombo, 'final', 1);
   const campeon = final.ganador;
 
-  const placeholder = (ronda: string, lado: 1 | 2, orden: number) => {
-    if (ronda === 'cuartos') return 'A definir (sorteo)';
-    if (ronda === 'semis') return `Ganador QF${(orden - 1) * 2 + lado}`;
-    if (ronda === 'final') return `Ganador SF${lado}`;
-    if (ronda === 'ronda2' && lado === 2) return 'Ganador 1ª ronda';
-    return 'A definir (sorteo)';
-  };
+  const placeholder = (ronda: Ronda, lado: 1 | 2, orden: number) => placeholderDe(matches, bombo, ronda, orden, lado);
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-3 duration-300 space-y-5">

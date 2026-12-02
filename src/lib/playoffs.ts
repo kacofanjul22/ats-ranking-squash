@@ -88,11 +88,42 @@ export function slot(matches: PlayoffMatch[], bombo: Bombo, ronda: Ronda, orden:
     || emptyMatch(bombo, ronda, orden);
 }
 
-/** Casillero al que avanza el ganador (solo dentro del cuadro fijo). */
-export function nextSlot(ronda: Ronda, orden: number): { ronda: Ronda; orden: number; lado: 1 | 2 } | null {
+const tieneRonda2 = (bombo: Bombo) => getBombo(bombo).rondas.some(r => r.ronda === 'ronda2');
+
+/**
+ * Casillero al que avanza el ganador.
+ * - Fases previas: el ganador del partido N ocupa el lugar 2 del partido N de la ronda siguiente
+ *   (ronda1 → ronda2 → cuartos en bombos de 16; ronda1 → cuartos en bombos de 12).
+ * - Cuadro fijo: QF1-QF2 → SF1, QF3-QF4 → SF2, SF1-SF2 → final.
+ */
+export function nextSlot(bombo: Bombo, ronda: Ronda, orden: number): { ronda: Ronda; orden: number; lado: 1 | 2 } | null {
+  if (ronda === 'ronda1')  return { ronda: tieneRonda2(bombo) ? 'ronda2' : 'cuartos', orden, lado: 2 };
+  if (ronda === 'ronda2')  return { ronda: 'cuartos', orden, lado: 2 };
   if (ronda === 'cuartos') return { ronda: 'semis', orden: Math.ceil(orden / 2), lado: orden % 2 === 1 ? 1 : 2 };
   if (ronda === 'semis')   return { ronda: 'final', orden: 1, lado: orden === 1 ? 1 : 2 };
   return null;
+}
+
+/** Partido del que sale el jugador de un lado (inverso de nextSlot), o null si ese lugar se carga a mano. */
+export function feederSlot(bombo: Bombo, ronda: Ronda, orden: number, lado: 1 | 2): { ronda: Ronda; orden: number } | null {
+  if (ronda === 'final') return { ronda: 'semis', orden: lado };
+  if (ronda === 'semis') return { ronda: 'cuartos', orden: (orden - 1) * 2 + lado };
+  if (lado === 2 && ronda === 'cuartos') return { ronda: tieneRonda2(bombo) ? 'ronda2' : 'ronda1', orden };
+  if (lado === 2 && ronda === 'ronda2') return { ronda: 'ronda1', orden };
+  return null;
+}
+
+/** Última palabra del nombre ("JUAN PABLO MORAN" → "MORAN") para que el texto entre en la tarjeta. */
+const apellido = (n: string) => n.trim().split(/\s+/).pop() || n;
+
+/** Texto para un lugar vacío: "Ganador MORAN / BELMONT" o, si ese cruce no está cargado, "Ganador Fase previa 1". */
+export function placeholderDe(matches: PlayoffMatch[], bombo: Bombo, ronda: Ronda, orden: number, lado: 1 | 2): string {
+  const f = feederSlot(bombo, ronda, orden, lado);
+  if (!f) return 'A definir';
+  const origen = slot(matches, bombo, f.ronda, f.orden);
+  if (origen.jugador1 && origen.jugador2) return `Ganador ${apellido(origen.jugador1)} / ${apellido(origen.jugador2)}`;
+  const etiqueta = { ronda1: tieneRonda2(bombo) ? '1ª previa ' : 'Previa ', ronda2: '2ª previa ', cuartos: 'QF', semis: 'SF', final: 'Final ' }[f.ronda];
+  return `Ganador ${etiqueta}${f.orden}`;
 }
 
 /** DD/MM/AAAA con día de la semana abreviado. */
