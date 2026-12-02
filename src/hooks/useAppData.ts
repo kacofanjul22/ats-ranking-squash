@@ -113,9 +113,18 @@ export function useAppData() {
         rankingByFechaDict[key].sort((a, b) => a.posicion - b.posicion);
       });
 
+      // La fecha activa (en curso o la última de la temporada) muestra siempre el ranking real de los
+      // jugadores (posicion_actual), que es el que se actualiza con los resultados. Lo guardado en
+      // ranking_actual para esa fecha es solo la foto con la que arrancó.
+      const esActiva = (f: any) => f.activa === true || String(f.activa).toLowerCase() === 'true';
+      const fechaEnCurso = fechasMapeadas.find(esActiva) || fechaActivaObj;
+      // Temporada 2026: la Fecha 14 (id 24) se publicó durante toda la temporada con el ranking real,
+      // así que se mantiene igual para no alterar lo que vieron los jugadores.
+      const FECHAS_CON_RANKING_REAL = new Set([24]);
+
       // Fallback automático para las fechas en curso que no se han cerrado aún
       fechasMapeadas.forEach(f => {
-        if (!rankingByFechaDict[f.nombre] || rankingByFechaDict[f.nombre].length === 0) {
+        if (f === fechaEnCurso || FECHAS_CON_RANKING_REAL.has(f.id) || !rankingByFechaDict[f.nombre] || rankingByFechaDict[f.nombre].length === 0) {
           rankingByFechaDict[f.nombre] = jugadoresOrdenados.map(j => ({
             id: j.id,
             nombre: j.nombre,
