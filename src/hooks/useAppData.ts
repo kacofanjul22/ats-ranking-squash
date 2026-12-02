@@ -1,6 +1,21 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 
+/**
+ * Supabase devuelve como máximo 1000 filas por consulta. El historial de rankings ya supera ese
+ * número, así que se trae en páginas de 1000 hasta completar todas las filas.
+ */
+async function traerTodo<T>(consulta: (desde: number, hasta: number) => PromiseLike<{ data: T[] | null; error: any }>): Promise<{ data: T[]; error: any }> {
+  const PAGINA = 1000;
+  const todas: T[] = [];
+  for (let desde = 0; ; desde += PAGINA) {
+    const { data, error } = await consulta(desde, desde + PAGINA - 1);
+    if (error) return { data: todas, error };
+    todas.push(...(data || []));
+    if (!data || data.length < PAGINA) return { data: todas, error: null };
+  }
+}
+
 export function useAppData() {
   const [data, setData] = useState({
     rankingData: [] as any[],
@@ -56,9 +71,11 @@ export function useAppData() {
       });
 
       // 3. RECONSTRUCCIÓN GLOBAL DEL HISTORIAL CON ESCUDO ANTI-DUPLICADOS
-      const { data: allRankingRows, error: errAllRank } = await supabase
+      const { data: allRankingRows, error: errAllRank } = await traerTodo<any>((desde, hasta) => supabase
         .from('ranking_actual')
-        .select('posicion, fecha_id, fechas(nombre), jugadores(id, nombre, categoria, telefono, foto_url, posicion_actual)');
+        .select('id, posicion, fecha_id, fechas(nombre), jugadores(id, nombre, categoria, telefono, foto_url, posicion_actual)')
+        .order('id', { ascending: true })
+        .range(desde, hasta));
 
       if (errAllRank) throw new Error("Error consultando la matriz de historial de rankings");
 
@@ -115,7 +132,7 @@ export function useAppData() {
       const rankingMapeado = rankingByFechaDict[activeFechaNombre] || [];
 
       // 4. Traer Partidos del Torneo y Mapear Compatibilidad Completa de Columnas
-      const { data: partidosRows, error: errPartidos } = await supabase
+      const { data: partidosRows, error: errPartidos } = await traerTodo<any>((desde, hasta) => supabase
         .from('partidos')
         .select(`
           id,
@@ -124,7 +141,9 @@ export function useAppData() {
           fechas(nombre),
           desafiante:jugadores!desafiante_id(nombre),
           aceptante:jugadores!aceptante_id(nombre)
-        `);
+        `)
+        .order('id', { ascending: true })
+        .range(desde, hasta));
 
       if (errPartidos) throw errPartidos;
 
